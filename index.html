@@ -37,28 +37,28 @@ let a,seed,partner=0,tone=0,pick,rank,score,done,nick='',story='',wish='',busy=f
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 function show(html){game.innerHTML='<section>'+html+'</section>';window.scrollTo(0,0)}
 function reset(){a=[];seed=chapters.map(()=>1+Math.floor(Math.random()*2));done=false;pick='';nick=story=wish='';info.textContent='點選生字可看注音、詞義和分類。'}
-function home(){reset();document.body.dataset.s='0';show('<span class="chip">五關冒險　✦　十片文字碎片</span><h1 class="gameTitle">尋找我的年度密碼</h1><p>選一位冒險夥伴，陪你回顧這一年。夥伴不影響結果。</p><div class="stage hero">'+roles.map((r,i)=>kid(i,r,'buddy('+i+')',partner===i)).join('')+'</div><button class="go" onclick="ask(0)">和'+roles[partner]+'一起出發　→</button><small>每次從 30 題中走過 10 題　✦　可以略過　✦　答案只在本頁使用</small>')}
+function home(){reset();document.body.dataset.s='0';show('<span class="chip">五關冒險　✦　十片文字碎片</span><h1 class="gameTitle">尋找我的年度密碼</h1><p>選一位冒險夥伴，陪你回顧這一年。夥伴不影響結果。</p><div class="stage hero">'+roles.map((r,i)=>kid(i,r,'buddy('+i+')',partner===i)).join('')+'</div><button class="go" onclick="ask(0)">和'+roles[partner]+'一起出發　→</button><small>每次從 30 題中走過 10 題　✦　每題選一張牌　✦　答案只在本頁使用</small>')}
 function buddy(i){partner=tone=i;home()}
-function getQ(n){let s=n>>1,c=chapters[s],k=a[n-1];return c[n%2&&k>=0?k+3:n%2?3-seed[s]:seed[s]]}
-function follow(n){return n%2===1&&a[n-1]>=0}
+function getQ(n){let s=n>>1,c=chapters[s],k=a[n-1];return c[n%2?k+3:seed[s]]}
+function follow(n){return n%2===1}
 function label(n,k){return getQ(n)[k+1].slice(follow(n)?2:0)}
 function pieces(n){return '<div class="pieces" aria-label="已收集 '+n+' 片">'+[...'這一年我慢慢認識自己'].map((v,i)=>'<i class="'+(i<n?'got':'')+' '+(i===n-1?'piecePop':'')+'">'+(i<n?v:'◇')+'</i>').join('')+'</div>'}
 function ask(n){busy=done=false;info.textContent='點選生字可看注音、詞義和分類。';let s=n>>1,q=getQ(n);document.body.dataset.s=s
-show(pieces(n)+'<span class="chip">第 '+(s+1)+' 關　'+chapters[s][0]+'</span><p class="mini">第 '+(n+1)+' 題 / 10</p><h2>'+q[0].slice(follow(n)?2:0)+'</h2><div class="tip">'+(follow(n)?roles[partner]+'記得你選了「'+label(n-1,a[n-1])+'」':'選最接近你的想法，沒有標準答案。')+'</div><div class="stage">'+[0,1,2,3].map(i=>kid((i+s)%4,label(n,i),'answer('+n+','+i+',this)',a[n]===i)).join('')+'</div><button onclick="'+(n?'ask('+(n-1)+')':'home()')+'">← '+(n?'上一題':'回首頁')+'</button><button onclick="answer('+n+',-1,this)">略過這題 →</button><small>略過也能收集碎片，不列入推測。</small>')}
-function answer(n,k,el){if(busy)return;busy=true;game.querySelectorAll('button').forEach(b=>b.disabled=true);el.classList.add('active')
+show(pieces(n)+'<span class="chip">第 '+(s+1)+' 關　'+chapters[s][0]+'</span><p class="mini">第 '+(n+1)+' 題 / 10</p><h2>'+q[0].slice(follow(n)?2:0)+'</h2><div class="tip">'+(follow(n)?roles[partner]+'記得你選了「'+label(n-1,a[n-1])+'」':'選最接近你的想法，沒有標準答案。')+'</div><div class="stage">'+[0,1,2,3].map(i=>kid((i+s)%4,label(n,i),'answer('+n+','+i+',this)',a[n]===i)).join('')+'</div><button onclick="'+(n?'ask('+(n-1)+')':'home()')+'">← '+(n?'上一題':'回首頁')+'</button>')}
+function answer(n,k,el){if(busy||!Number.isInteger(k)||k<0||k>3)return;busy=true;game.querySelectorAll('button').forEach(b=>b.disabled=true);el.classList.add('active')
 if(n%2===0&&a[n]!==k)a[n+1]=undefined;a[n]=k
 setTimeout(()=>{if(n<9)return ask(n+1);busy=false;decide();show(pieces(10)+'<h2>十片文字碎片集齊了！</h2><div class="stage hero">'+[...'年度密碼'].map((s,i)=>kid(i,s)).join('')+'</div><button class="go" onclick="reveal(this)">'+(pick?'揭曉我的代表字':'自己挑一個字')+' ✦</button><br><button onclick="ask(9)">← 上一題</button>')},reduced?0:340)}
 function reveal(btn){if(!pick||reduced)return result();game.querySelectorAll('button').forEach(b=>b.disabled=true);let signs=game.querySelectorAll('.sign'),i=0;btn.textContent='準備揭曉…';let clock=setInterval(()=>{if(i===4){clearInterval(clock);result();return}signs[i].textContent=['3','2','1',pick][i];signs[i].parentElement.classList.add('active');i++},270)}
 let evidence=[]
 function decide(){score=traits.map(()=>0);evidence=[]
-a.forEach((k,n)=>{if(k<0)return;let code=follow(n)?getQ(n)[k+1]:chapters[n>>1][k+3][0],u=+code[0],v=+code[1];score[u]+=2;score[v]++;evidence.push({n,u,v,text:label(n,k)})})
+a.forEach((k,n)=>{let code=follow(n)?getQ(n)[k+1]:chapters[n>>1][k+3][0],u=+code[0],v=+code[1];score[u]+=2;score[v]++;evidence.push({n,u,v,text:label(n,k)})})
 let sorted=score.map((v,i)=>i).sort((i,j)=>score[j]-score[i]||evidence.findLastIndex(e=>e.u===j)-evidence.findLastIndex(e=>e.u===i))
 let [x,y]=sorted
 if(score[x]>=score[y]*2.5)y=x
 let ids=[6*x+y,6*x+x,...sorted.slice(1).map(v=>6*v+x),...sorted.map(v=>6*x+v)]
 rank=[...new Set(ids.map(i=>meanings[i][0]))].slice(0,4)
-pick=evidence.length?rank[0]:''
-if(!pick)rank=[]
+pick=rank[0]
+
 primary=6*x+y}
 let primary=0
 function detail(w){let {t,d,z}=by[w];let v=w===rank[0]?meanings[primary]:meanings.find(r=>r[0]===w)
@@ -68,7 +68,7 @@ return '<svg class="radar" viewBox="0 0 360 300" role="img" aria-label="回答�
 function reading(){if(!evidence.length)return ''
 let x=Math.floor(primary/6),y=primary%6
 let outer=evidence.find(e=>[2,3,4,5].includes(e.n))||evidence[0],inside=evidence.find(e=>[6,7].includes(e.n))||evidence.find(e=>e!==outer),last=evidence.findLast(e=>e.n>=8)
-if(inside===outer)inside=evidence.find(e=>e!==outer);return '<div class="box"><b>從 '+evidence.length+' 個回答看今年的你</b><h3>別人可能看見的你</h3><p>你選了「'+outer.text+'」。'+mood[outer.u]+'</p>'+(inside?'<h3>心裡的你</h3><p>「'+inside.text+'」讓我們想到，'+inner[inside.u]+'</p>':'')+'<h3>下一步可以試試</h3><p>'+grow[last?.u??x]+'</p><h3>為什麼推薦「'+rank[0]+'」？</h3><p>這次比較常出現的線索是'+traits[x]+(x===y?'':'和'+traits[y])+'。'+meaningLink(rank[0])+'</p></div><details><summary>看我的六項特質雷達圖</summary>'+radar()+'<small>每題的主要線索計兩點，次要線索計一點。圖形以這次出現最多的線索為基準。越往外代表回答提到得越多，沒有高低好壞。略過不計分。'+(evidence.length<4?'目前線索較少，結果僅供參考。':'')+'</small></details>'}
+if(inside===outer)inside=evidence.find(e=>e!==outer);return '<div class="box"><b>從 '+evidence.length+' 個回答看今年的你</b><h3>別人可能看見的你</h3><p>你選了「'+outer.text+'」。'+mood[outer.u]+'</p>'+(inside?'<h3>心裡的你</h3><p>「'+inside.text+'」讓我們想到，'+inner[inside.u]+'</p>':'')+'<h3>下一步可以試試</h3><p>'+grow[last?.u??x]+'</p><h3>為什麼推薦「'+rank[0]+'」？</h3><p>這次比較常出現的線索是'+traits[x]+(x===y?'':'和'+traits[y])+'。'+meaningLink(rank[0])+'</p></div><details><summary>看我的六項特質雷達圖</summary>'+radar()+'<small>每題的主要線索計兩點，次要線索計一點。圖形以這次出現最多的線索為基準。越往外代表回答提到得越多，沒有高低好壞。</small></details>'}
 function meaningLink(w){return links[w]||'從「'+detail(w)[2].split('／')[0]+'」這個詞，可以聯想到「'+detail(w)[3]+'」。'}
 const links={芽:'就像嫩芽，成長有時是跨出第一步，有時是等自己準備好。',藤:'藤蔓會繞過阻礙，像一次次換方法的你。',肩:'兩個人肩並肩走，就能一起面對眼前的路。',熬:'熬湯要花時間，走過難關也需要時間。累了可以休息或找人幫忙。',緒:'先找到線頭，才容易解開心裡的一團線。',瞬:'你想留下的那一瞬間，就是今年特別的記號。',握:'從不會到慢慢掌握，中間藏著看不見的練習。',頁:'回顧一頁故事，也是在想下一頁怎麼寫。',宇:'像望向星空一樣，好奇心讓你想知道更遠的事。'}
 function choose(w){if(!done)return;pick=w;bank.close();result()}
@@ -76,7 +76,7 @@ function inspect(w){let [,z,word]=detail(w);info.innerHTML='<b>'+w+'　'+z+'　�
 function palette(){return themes.map((s,i)=>'<button style="--c:'+colors[i]+'" aria-pressed="'+(tone===i)+'" onclick="setTone('+i+')">'+s+'</button>').join('')}
 function setTone(i){tone=i;$('palette').innerHTML=palette();$('card').style.borderColor=colors[i];$('card').querySelector('.sign').style.background=colors[i]}
 function result(){done=true;info.textContent='點選生字看詞義，也可以自由換字。'
-if(!pick){show('<h2>今年的字，由你決定</h2><p>你略過了所有題目，我們沒有推測你的特質。</p><button class="go" onclick="bank.showModal()">從全冊挑字</button><button onclick="ask(0)">重新答題</button>');return}
+
 let [w,z,word,title,sim,msg]=detail(pick),l=by[w].l
 show('<div class="panel result" id="card"><span class="chip">'+(w===rank[0]?'推薦給你的年度代表字':'我選的年度代表字')+'</span><div class="hero" style="margin-top:18px">'+kid(partner,w)+'</div><b>'+z+'</b><h2>'+title+'</h2><div class="tag">第 '+l+' 課　'+names[l-1]+'</div><p>'+word+'</p><div class="stamp">'+sim+'</div><p>'+msg+'</p>'+reading()+(rank.length?'<h3>其他候選字</h3>'+rank.filter(s=>s!==w).map(s=>'<button class="option" onclick="choose(this.dataset.w)" data-w="'+s+'">'+s+' ・ '+detail(s)[3]+'</button>').join(''):'')+'<button class="mini" onclick="bank.showModal()">從全冊挑字</button><hr><h3>我的年度收藏卡</h3><div class="choicebar" id="palette"></div><label>暱稱（選填）<input id="nick" maxlength="12" placeholder="留空就不顯示" oninput="nick=this.value"></label><label>我的故事（選填）<textarea id="story" maxlength="64" rows="2" placeholder="最多 64 字" oninput="story=this.value"></textarea></label><label>給明年的自己（選填）<input id="wish" maxlength="22" placeholder="最多 22 字" oninput="wish=this.value"></label><small>填寫的內容會印在卡片上，只在這台裝置處理。分享前請先確認內容。</small><button class="go" onclick="save(this)">下載紀念卡</button><p id="status"></p><button onclick="ask(9)">修改答案</button><button onclick="home()">再玩一次</button></div>')
 $('story').value=story;$('nick').value=nick;$('wish').value=wish;setTone(tone)}
