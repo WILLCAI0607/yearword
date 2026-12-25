@@ -16,6 +16,8 @@ button:hover{transform:none;filter:brightness(.97)}button:active{transform:none}
 .credit{font-size:14px;margin:28px auto 10px;color:#36526a;letter-spacing:.06em}#about{margin:auto;width:min(92%,510px)}#about::backdrop{background:#13283cab}.aboutBtn{background:transparent;border-color:transparent;box-shadow:none}.aboutBtn:hover{text-decoration:underline}
 
 .credit{position:relative;padding:24px 48px 9px;margin:16px 0 0;font-size:13px}
+
+.credit{min-height:60px}
 </style>
 <main><header style="justify-content:flex-end"><button class="aboutBtn" onclick="document.getElementById(&quot;about&quot;).showModal()">ⓘ 關於本遊戲</button><button onclick="bank.showModal()">候選字庫</button></header><div id="game" aria-live="polite"></div></main>
 <dialog id="about" class="panel"><h2>關於本遊戲</h2><h3>尋找我的年度密碼</h3><p>從生活中的選擇出發，用一個字說說這一年你看見的自己。</p><div class="box"><b>設計與製作</b><p>肥橘</p><b>教材參考</b><p>生字選自南一版國小國語六年級上學期課本。</p></div><small>本遊戲為自主設計的教學活動，非出版社官方作品。結果僅供學習與自我探索。</small><button onclick="document.getElementById(&quot;about&quot;).close()">回到遊戲</button></dialog><dialog id="bank" class="panel"></dialog>
@@ -44,7 +46,7 @@ let a,seed,partner=0,tone=0,pick,rank,score,done,nick='',story='',wish='',busy=f
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 function show(html){game.innerHTML='<section>'+html+'</section>';window.scrollTo(0,0)}
 function reset(){a=[];seed=chapters.map(()=>[1,2,7,8][Math.floor(Math.random()*4)]);done=false;pick='';nick=story=wish='';info.textContent='點選生字可看注音、詞義和分類。'}
-function home(){reset();document.body.dataset.s='0';show('<span class="chip">五關冒險　✦　十片文字碎片</span><h1 class="gameTitle">尋找我的年度密碼</h1><p>選一位冒險夥伴，陪你回顧這一年。夥伴不影響結果。</p><div class="stage hero">'+roles.map((r,i)=>kid(i,r,'buddy('+i+')',partner===i)).join('')+'</div><button class="go" onclick="ask(0)">和'+roles[partner]+'一起出發　→</button><div class="credit"><img src="'+seal.src+'" alt="MrFatCat" style="position:absolute;right:0;bottom:0;width:clamp(44px,6vw,60px);opacity:.82;transform:rotate(-9deg)">© '+new Date().getFullYear()+'　肥橘 設計製作</div>')}
+function home(){reset();document.body.dataset.s='0';show('<span class="chip">五關冒險　✦　十片文字碎片</span><h1 class="gameTitle">尋找我的年度密碼</h1><p>選一位冒險夥伴，陪你回顧這一年。夥伴不影響結果。</p><div class="stage hero">'+roles.map((r,i)=>kid(i,r,'buddy('+i+')',partner===i)).join('')+'</div><button class="go" onclick="ask(0)">和'+roles[partner]+'一起出發　→</button><div class="credit"><img src="'+seal.src+'" alt="MrFatCat" style="position:absolute;right:0;bottom:0;width:clamp(44px,6vw,60px);opacity:.82;transform:rotate(-9deg)"></div>')}
 function buddy(i){partner=tone=i;home()}
 function branch(s,k){return chapters[s][(seed[s]>6?9:3)+k]}
 function getQ(n){let s=n>>1,c=chapters[s],k=a[n-1];return n%2?branch(s,k):c[seed[s]]}
@@ -111,21 +113,57 @@ if(img.decode)await img.decode();else if(!img.complete)await new Promise((resolv
 function box(x,y,b,h,r,fill){g.fillStyle=fill;g.beginPath();if(g.roundRect)g.roundRect(x,y,b,h,r);else g.rect(x,y,b,h);g.fill()}
 function line(s,y,size,x=540,max=870,col=ink){g.font='bold '+size+'px Microsoft JhengHei,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle=col;g.fillText(s,x,y,max)}
 box(0,0,1080,1500,0,color);box(36,36,1008,1428,36,'#fffdf4')
-line(year+'  ✦  年度限定收藏卡',108,41)
-line('No. '+String(serial).padStart(3,'0'),109,26,915,140)
+const paper='#fffdf4',gold='#ffbf49',red='#f58768',teal='#50b8ac',blue='#7496d9'
+function draw(path,fill,stroke,width=3){const shape=new Path2D(path);if(fill){g.fillStyle=fill;g.fill(shape)}if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke(shape)}}
+function at(x,y,angle,fn){g.save();g.translate(x,y);g.rotate(angle);fn();g.restore()}
+function dot(x,y,r,c){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=c;g.fill()}
+function spark(x,y,r,c){at(x,y,.12,()=>{g.scale(r/20,r/20);draw('M0 -25 Q3 -3 20 0 Q3 3 0 25 Q-3 3 -20 0 Q-3 -3 0 -25',c)})}
+function cloud(x,y,k){at(x,y,0,()=>{g.scale(k,k);draw('M-85 0 C-116 -4 -112 -50 -75 -47 C-68 -90 -18 -98 5 -62 C28 -82 65 -64 64 -35 C103 -37 106 0 81 0Z','#fffef9','#dae2db',2)})}
+g.lineCap='round';g.lineJoin='round'
+g.save();g.beginPath();if(g.roundRect)g.roundRect(36,36,1008,1428,36);else g.rect(36,36,1008,1428);g.clip()
+let sky=g.createLinearGradient(0,36,0,690);sky.addColorStop(0,color+'70');sky.addColorStop(1,paper);g.fillStyle=sky;g.fillRect(36,36,1008,660)
+cloud(149,366,.85);cloud(910,310,.9);cloud(762,600,.61)
+for(let side of [0,1]){
+g.save();if(side){g.translate(1080,0);g.scale(-1,1)}
+draw('M24 236 Q166 244 295 106',null,ink,3)
+for(let i=0;i<4;i++){
+let u=.12+.148*i,x=24+342*u+11*u*u,y=236+20*u-239*u*u
+at(x,y,Math.atan2(20-478*u,342+22*u),()=>{draw('M-24 0 L24 0 L0 60 Z',[red,gold,teal,blue,color][(i+side)%5],ink,2.5);dot(0,16,5,paper)})}
+g.restore()}
+at(540,106,0,()=>{draw('M-230 -14 L-273 -14 L-254 14 L-273 43 L-190 43 L-190 0 M230 -14 L273 -14 L254 14 L273 43 L190 43 L190 0',ink);box(-226,-37,452,74,18,ink)})
+line(year+'  ✦  年度限定收藏卡',106,36,540,418,paper)
+line('No. '+String(serial).padStart(3,'0'),105,25,909,130)
+for(let i=0;i<3;i++)dot(114+i*29,105,8,[red,gold,teal][i])
+g.save();g.setLineDash([5,11]);draw('M80 563 C227 690 364 490 232 489 C140 488 228 625 285 412 M773 487 C955 721 882 362 990 481',null,'#729aaf',3);g.restore()
+at(279,411,-.24,()=>{draw('M-59 -16 L51 -31 L-21 40 L-24 11 Z',paper,ink);draw('M-24 11 L51 -31 L-8 25 L-21 40Z',color,ink)})
+for(let [x,y,k,c] of [[145,430,17,teal],[275,305,29,gold],[318,267,10,red],[807,322,20,blue],[906,418,31,gold],[965,386,12,teal],[325,593,18,red],[729,518,15,teal],[140,602,12,gold]])spark(x,y,k,c)
+for(let i=0;i<12;i++){let x=i%2?745+(i*41)%230:101+(i*47)%213,y=328+(i*79)%265;at(x,y,i*.87,()=>box(-5,-11,10,22,4,[blue,red,gold,teal][i%4]))}
+draw('M30 1373 Q160 1325 298 1425 T590 1432 T1050 1392 V1470 H30Z',color+'91')
+draw('M20 1421 Q192 1381 379 1440 T751 1429 Q876 1388 1050 1445 V1470 H20Z','#9dd7bb')
+for(let [x,y,k] of [[106,1345,.9],[156,1370,.62],[797,1392,.7],[856,1374,.83]]){
+at(x,y,0,()=>{g.scale(k,k);draw('M0 56 Q-3 19 0 0',null,'#438f7c',4);draw('M0 40 Q-24 39 -24 20 Q-2 20 0 40 M0 52 Q0 30 26 29 Q24 46 0 52',teal);for(let i=0;i<5;i++)dot(15*Math.sin(i*1.257),15*Math.cos(i*1.257),11,x===106||x===797?gold:red);dot(0,0,9,paper)})}
+g.restore()
+g.save();g.setLineDash([8,11]);draw('M894 1444 H86 Q56 1444 56 1414 V86 Q56 56 86 56 H994 Q1024 56 1024 86 V1320',null,'#35566b65',3);g.restore()
+box(255,818,570,62,31,color+'80')
+spark(211,848,13,gold);spark(869,848,13,gold)
+box(96,1045,888,220,17,'#f2ecd9')
+box(94,1039,888,220,17,'#fff8e5')
+for(let y=1118;y<1260;y+=49)box(125,y,830,2,1,'#e8dfc8')
+for(let x of [153,927])at(x,1045,x===153?-.28:.28,()=>box(-52,-13,104,26,1,color+'c9'))
+
 box(350,169,380,255,35,ink);box(358,177,364,230,28,color);line(w,299,197,493,206)
 g.drawImage(img,385,401,310,250);const [phon,tmark]=phonemes(z)
 phon.forEach((c,j)=>line(c,296+(j-(phon.length-1)/2)*60,56,633,58))
-if(tmark)line(tmark,tmark==='˙'?296-phon.length*30:296,46,tmark==='˙'?633:681,43);line('✦',288,90,216,110,color)
+if(tmark)line(tmark,tmark==='˙'?296-phon.length*30:296,46,tmark==='˙'?633:681,43)
 line((nick.trim()?nick.trim()+' ・ ':'')+title,707,52)
-line(word,784,37);line(sim,852,36)
-box(110,903,860,5,2,color)
+line(word,784,37);line(sim,850,34,540,532)
+box(116,911,354,3,1,color);box(610,911,354,3,1,color);spark(540,912,16,gold);dot(500,912,4,teal);dot(580,912,4,teal)
 function wrap(s,y,n,size){let b=Array.from(s.replace(/\s+/g,' '));if(!b.length)return;let k=Math.ceil(b.length/Math.ceil(b.length/n));for(let i=0;i<b.length;i+=k)line(b.slice(i,i+k).join(''),y+i/k*49,size)}
-wrap(msg,963,21,39);wrap(story.trim()||'這一年，我慢慢認識自己。',1093,18,40)
-box(154,1286,772,75,26,color);line(wish.trim()?'給明年的我　'+wish.trim():'✦　和'+roles[partner]+'一起，走過這一年　✦',1323,33,540,730)
+wrap(msg,Array.from(msg).length>21?959:981,21,38);const noteText=story.trim()||'這一年，我慢慢認識自己。';wrap(noteText,1090+Math.floor((4-Math.ceil(Array.from(noteText).length/18))/2)*49,18,39)
+box(166,1286,748,75,26,color);line(wish.trim()?'給明年的我　'+wish.trim():'✦　和'+roles[partner]+'一起，走過這一年　✦',1323,33,540,705)
 if(!seal.complete&&seal.decode)await seal.decode()
 if(seal.naturalWidth){g.save();g.globalAlpha=.78;g.translate(976,1399);g.rotate(-.15);g.drawImage(seal,-56,-56,112,112);g.restore()}
-g.save();g.globalAlpha=.69;line('尋找我的年度密碼　・　肥橘 製作',1416,27,540,680,ink);g.restore()
+
 let link=document.createElement('a');link.download='我的年度代表字-'+w+'.png';link.href=c.toDataURL();link.click()
 }catch(e){$('status').textContent='這次沒有產生卡片，請重新下載。';console.error(e)}finally{btn.disabled=false}}
 home()
