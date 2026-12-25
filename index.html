@@ -18,6 +18,8 @@ button:hover{transform:none;filter:brightness(.97)}button:active{transform:none}
 .credit{position:relative;padding:24px 48px 9px;margin:16px 0 0;font-size:13px}
 
 .credit{min-height:60px}
+
+.credit{display:flex;align-items:center;justify-content:center;gap:14px;font-size:15px;letter-spacing:.025em;padding:16px 56px;color:#29465a}.credit b{font-size:16px}.credit span{border-left:1px solid #29465a66;padding-left:14px}@media(max-width:490px){.credit{flex-direction:column;gap:0;font-size:14px;padding:8px 45px}.credit span{border:0;padding:0}}
 </style>
 <main><header style="justify-content:flex-end"><button class="aboutBtn" onclick="document.getElementById(&quot;about&quot;).showModal()">ⓘ 關於本遊戲</button><button onclick="bank.showModal()">候選字庫</button></header><div id="game" aria-live="polite"></div></main>
 <dialog id="about" class="panel"><h2>關於本遊戲</h2><h3>尋找我的年度密碼</h3><p>從生活中的選擇出發，用一個字說說這一年你看見的自己。</p><div class="box"><b>設計與製作</b><p>肥橘</p><b>教材參考</b><p>生字選自南一版國小國語六年級上學期課本。</p></div><small>本遊戲為自主設計的教學活動，非出版社官方作品。結果僅供學習與自我探索。</small><button onclick="document.getElementById(&quot;about&quot;).close()">回到遊戲</button></dialog><dialog id="bank" class="panel"></dialog>
@@ -46,7 +48,7 @@ let a,seed,partner=0,tone=0,pick,rank,score,done,nick='',story='',wish='',busy=f
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 function show(html){game.innerHTML='<section>'+html+'</section>';window.scrollTo(0,0)}
 function reset(){a=[];seed=chapters.map(()=>[1,2,7,8][Math.floor(Math.random()*4)]);done=false;pick='';nick=story=wish='';info.textContent='點選生字可看注音、詞義和分類。'}
-function home(){reset();document.body.dataset.s='0';show('<span class="chip">五關冒險　✦　十片文字碎片</span><h1 class="gameTitle">尋找我的年度密碼</h1><p>選一位冒險夥伴，陪你回顧這一年。夥伴不影響結果。</p><div class="stage hero">'+roles.map((r,i)=>kid(i,r,'buddy('+i+')',partner===i)).join('')+'</div><button class="go" onclick="ask(0)">和'+roles[partner]+'一起出發　→</button><div class="credit"><img src="'+seal.src+'" alt="MrFatCat" style="position:absolute;right:0;bottom:0;width:clamp(44px,6vw,60px);opacity:.82;transform:rotate(-9deg)"></div>')}
+function home(){reset();document.body.dataset.s='0';show('<span class="chip">五關冒險　✦　十片文字碎片</span><h1 class="gameTitle">尋找我的年度密碼</h1><p>選一位冒險夥伴，陪你回顧這一年。夥伴不影響結果。</p><div class="stage hero">'+roles.map((r,i)=>kid(i,r,'buddy('+i+')',partner===i)).join('')+'</div><button class="go" onclick="ask(0)">和'+roles[partner]+'一起出發　→</button><div class="credit"><b>肥橘出品</b><span>慢慢長大，做自己的光。</span><img src="'+seal.src+'" alt="MrFatCat" style="position:absolute;right:0;bottom:0;width:clamp(44px,6vw,60px);opacity:.82;transform:rotate(-9deg)"></div>')}
 function buddy(i){partner=tone=i;home()}
 function branch(s,k){return chapters[s][(seed[s]>6?9:3)+k]}
 function getQ(n){let s=n>>1,c=chapters[s],k=a[n-1];return n%2?branch(s,k):c[seed[s]]}
@@ -161,6 +163,10 @@ box(116,911,354,3,1,color);box(610,911,354,3,1,color);spark(540,912,16,gold);dot
 function wrap(s,y,n,size){let b=Array.from(s.replace(/\s+/g,' '));if(!b.length)return;let k=Math.ceil(b.length/Math.ceil(b.length/n));for(let i=0;i<b.length;i+=k)line(b.slice(i,i+k).join(''),y+i/k*49,size)}
 wrap(msg,Array.from(msg).length>21?959:981,21,38);const noteText=story.trim()||'這一年，我慢慢認識自己。';wrap(noteText,1090+Math.floor((4-Math.ceil(Array.from(noteText).length/18))/2)*49,18,39)
 box(166,1286,748,75,26,color);line(wish.trim()?'給明年的我　'+wish.trim():'✦　和'+roles[partner]+'一起，走過這一年　✦',1323,33,540,705)
+const brand='肥橘出品',slogan='慢慢長大，做自己的光。'
+line(brand,1403,29,334,135,ink)
+spark(423,1403,10,'#de8751')
+line(slogan,1403,28,609,346,ink)
 if(!seal.complete&&seal.decode)await seal.decode()
 if(seal.naturalWidth){g.save();g.globalAlpha=.78;g.translate(976,1399);g.rotate(-.15);g.drawImage(seal,-56,-56,112,112);g.restore()}
 
