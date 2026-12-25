@@ -38,7 +38,7 @@ let a,seed,partner=0,tone=0,pick,rank,score,done,nick='',story='',wish='',busy=f
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 function show(html){game.innerHTML='<section>'+html+'</section>';window.scrollTo(0,0)}
 function reset(){a=[];seed=chapters.map(()=>[1,2,7,8][Math.floor(Math.random()*4)]);done=false;pick='';nick=story=wish='';info.textContent='點選生字可看注音、詞義和分類。'}
-function home(){reset();document.body.dataset.s='0';show('<span class="chip">五關冒險　✦　十片文字碎片</span><h1 class="gameTitle">尋找我的年度密碼</h1><p>選一位冒險夥伴，陪你回顧這一年。夥伴不影響結果。</p><div class="stage hero">'+roles.map((r,i)=>kid(i,r,'buddy('+i+')',partner===i)).join('')+'</div><button class="go" onclick="ask(0)">和'+roles[partner]+'一起出發　→</button><small>60 題題庫　✦　每次玩 10 題　✦　每題選一張牌　✦　答案只在本頁使用</small>')}
+function home(){reset();document.body.dataset.s='0';show('<span class="chip">五關冒險　✦　十片文字碎片</span><h1 class="gameTitle">尋找我的年度密碼</h1><p>選一位冒險夥伴，陪你回顧這一年。夥伴不影響結果。</p><div class="stage hero">'+roles.map((r,i)=>kid(i,r,'buddy('+i+')',partner===i)).join('')+'</div><button class="go" onclick="ask(0)">和'+roles[partner]+'一起出發　→</button>')}
 function buddy(i){partner=tone=i;home()}
 function branch(s,k){return chapters[s][(seed[s]>6?9:3)+k]}
 function getQ(n){let s=n>>1,c=chapters[s],k=a[n-1];return n%2?branch(s,k):c[seed[s]]}
