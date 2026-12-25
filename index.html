@@ -3,155 +3,107 @@
 *{box-sizing:border-box}body{margin:0;color:#213953;font:17px/1.6 "Microsoft JhengHei",sans-serif;background:radial-gradient(#ffffff85 1.4px,transparent 2px) 0 0/23px 23px,#bdede6;min-height:100vh;text-align:center}
 main{width:min(980px,94%);margin:auto;padding:25px 0}header,footer{display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:15px}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;font-weight:bold;background:#fffdf2;border:2px solid;border-radius:16px;padding:10px 20px;box-shadow:0 4px #213953;margin:5px;transition:.16s}button:hover{transform:translateY(-4px)}button:active{transform:translateY(3px);box-shadow:none}button:focus-visible{outline:4px solid #9654be}h1{font-size:clamp(34px,6vw,68px);margin:18px 0 0;letter-spacing:.06em;text-shadow:0 4px white}h2{font-size:clamp(22px,3vw,34px);margin:12px auto;max-width:840px}p{margin:10px auto 18px}.go{background:#ffdb60;font-size:21px;padding:12px 40px}.stage{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0 15px}.kid{border:none;background:none;box-shadow:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:center}.sign{background:#fffdf5;border:3px solid;border-radius:17px;box-shadow:0 6px var(--c),0 9px #213953;width:100%;flex:1;display:grid;place-items:center;padding:15px 9px;font-size:19px;text-wrap:balance}.hero .sign{font:bold 56px/1.1 KaiTi,serif;background:var(--c)}svg{width:85%;max-width:180px;overflow:visible;margin-top:4px}.kid:hover svg{transform:rotate(-4deg)}.kid:hover .sign,.chosen .sign{background:var(--c)}.panel{background:#fffdf4;border:3px solid;border-radius:24px;max-width:630px;margin:18px auto;padding:22px;box-shadow:0 6px #213953}.panel .kid{width:166px;margin:auto}.panel p{max-width:480px}.chip{display:inline-block;background:#213953;color:white;border-radius:20px;padding:4px 16px;font-weight:bold}textarea{display:block;width:100%;border:2px solid;border-radius:12px;padding:10px;margin:10px auto;resize:vertical}.dots{display:flex;gap:7px;justify-content:center;margin:24px}.dots i{height:11px;width:45px;border:2px solid;border-radius:10px;background:white}.dots .on{background:#ffb654}small{display:block;margin:17px 0}section{animation:enter .3s ease-out}@keyframes enter{from{opacity:.3;transform:translateY(10px)}}@media(max-width:690px){.stage{grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}.sign{font-size:16px;padding:9px 5px}.hero .sign{font-size:36px}svg{width:112px}main{padding:12px 0}header{font-size:13px}.panel{padding:14px}button{padding:8px 11px}.dots{margin:14px}p{font-size:16px}}@media(prefers-reduced-motion:reduce){section{animation:none}}
 #bank{margin:auto;width:min(94%,680px);max-height:88vh;padding-top:0}#bank::backdrop{background:#13283cab}#bank header{position:sticky;top:0;background:#fffdf4;z-index:1;padding:6px 0;border-bottom:1px solid #bbb}details{text-align:left;margin:9px 0;padding:9px;border-radius:12px;background:white}summary{cursor:pointer;font-weight:bold}details button{padding:4px 10px;margin:6px 3px;font-size:20px}#info{padding:8px;background:#d9f4e9;border-radius:10px}.panel .hero svg{width:108px}.panel .hero .sign{font-size:48px}.box{background:#e4f5f1;text-align:left;padding:16px;border-radius:14px;margin:14px 0}.box p{margin:5px 0}.box b{color:#155853}.panel textarea{background:white}.dots i{width:min(6vw,42px)}.panel h2{font-size:24px}.mini{font-size:15px}.panel .choice{font-size:16px;padding:7px 12px}.panel small{line-height:1.6}#game section{max-width:100%}
-.pieces{display:flex;justify-content:center;gap:5px;margin:16px 0}.pieces i{width:min(8vw,40px);border:2px dashed #408276;border-radius:8px;font-style:normal;font-weight:bold}.pieces .got{background:#ffdf75;border:2px solid #213953}.pieces i:nth-child(even){margin-right:3px}.option{display:block;width:96%;margin:10px auto;font-size:16px}.box p{margin:12px auto}dialog summary{line-height:2}h1{font-size:clamp(29px,6vw,65px)}.mini{margin:6px auto}#game{margin-top:12px}section .kid{min-width:0}#bank header{top:-1px}</style>
+.pieces{display:flex;justify-content:center;gap:5px;margin:16px 0}.pieces i{width:min(8vw,40px);border:2px dashed #408276;border-radius:8px;font-style:normal;font-weight:bold}.pieces .got{background:#ffdf75;border:2px solid #213953}.pieces i:nth-child(even){margin-right:3px}.option{display:block;width:96%;margin:10px auto;font-size:16px}.box p{margin:12px auto}dialog summary{line-height:2}h1{font-size:clamp(29px,6vw,65px)}.mini{margin:6px auto}#game{margin-top:12px}section .kid{min-width:0}#bank header{top:-1px}body{transition:background-color .4s}body[data-s="1"]{background-color:#ffdfcb}body[data-s="2"]{background-color:#d6defe}body[data-s="3"]{background-color:#e3d4f3}body[data-s="4"]{background-color:#ffedb8}
+.stage .kid svg{animation:float 3.6s infinite ease-in-out;transform-origin:50% 100%}.stage .kid:nth-child(even) svg{animation-delay:-1.3s}.kid.active svg{animation:hop .34s ease-out}.kid.active .sign{background:var(--c)}.kid{position:relative}.stage .kid .eyes{animation:blink 5s infinite;transform-origin:90px 56px}.stage .kid:nth-child(odd) .eyes{animation-delay:-2s}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.05)}}@keyframes float{50%{transform:rotate(2.5deg)}}@keyframes hop{50%{transform:translateY(-17px) rotate(6deg)}}
+@keyframes surprise{from{transform:translateY(24px) scale(.8);opacity:.2}}.result .hero{animation:surprise .5s ease-out}
+.panel{max-width:680px}.radar{width:100%;max-width:380px;display:block;margin:auto}.box h3,h3{margin:4px 0 10px}.box p{margin:8px 0}.box{overflow-wrap:anywhere}.box+small{margin-top:-4px}input,select{font:inherit;border:2px solid #213953;border-radius:12px;color:inherit;background:white;padding:9px;width:100%}label{display:block;margin:8px auto;text-align:left;font-size:16px;font-weight:bold}.choicebar{display:flex;justify-content:center;flex-wrap:wrap;gap:5px}.choicebar button{padding:6px 12px;font-size:16px}.choicebar [aria-pressed=true]{background:var(--c);outline:2px solid white}.sign{overflow-wrap:anywhere}.tag{font-size:14px;letter-spacing:2px}.stamp{border:1px dashed;border-radius:20px;padding:3px 10px;display:inline-block;margin:6px}.tip{font-size:16px;margin:10px auto}.stage button:disabled{color:inherit}.result .hero .kid{width:200px}.result .hero svg{width:130px}.result .hero .sign{font-size:64px}.result .option{white-space:normal}.option:hover{background:#fff0b8}#bank button small{display:inline;margin:0;font-size:12px}.gameTitle{font-size:clamp(29px,6vw,59px)}.piecePop{animation:surprise .4s}.go{max-width:95%}
+@media(max-width:690px){.stage .kid svg{width:104px}.stage .sign{line-height:1.4}.stage{margin:10px 0}.chip{font-size:15px}.panel{padding:14px}.panel .go{font-size:18px}.tag{font-size:12px}.result .hero svg{width:110px}.choicebar button{margin:4px 1px;padding:6px 9px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+button:hover{transform:none;filter:brightness(.97)}button:active{transform:none}.kid:hover .sign{box-shadow:0 6px var(--c),0 10px #213953}button.kid:hover svg{animation-play-state:paused}.pieces i{line-height:1.6}
+</style>
 <main><header><span>✦　南一國語　六上</span><button onclick="bank.showModal()">候選字庫</button></header><div id="game" aria-live="polite"></div></main>
 <dialog id="bank" class="panel"></dialog>
 <script>
 const colors=['#ffad95','#ffdb60','#a8c1ff','#bde28b']
 function kid(i,s,action='',selected=false){
 let c=colors[i]
-return '<'+(action?'button':'div')+' class="kid '+(selected?'chosen':'')+'" style="--c:'+c+'" '+(action?'onclick="'+action+'"':'')+'><span class="sign">'+s+'</span><svg aria-hidden="true" viewBox="0 0 180 145"><ellipse cx="90" cy="134" rx="62" ry="8" fill="#18375422"/><g stroke="#213953" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M79 105v24H66m35-24v24h13" fill="none" stroke-width="8"/><path d="M68 88Q29 72 26 8M112 88Q151 72 154 8" fill="none" stroke-width="11"/><path fill="'+c+'" d="M71 72h38l10 41H61Z"/><g fill="#ffe1bc"><circle cx="26" cy="8" r="9"/><circle cx="154" cy="8" r="9"/><rect x="47" y="16" width="86" height="69" rx="33"/></g><path fill="'+['#6d443a','#233956','#a75a3e','#493c55'][i]+'" d="'+['M47 51Q36 7 87 12Q139 6 133 52L105 32Q78 52 47 51Z','M47 47Q30 29 55 24Q52 6 78 14Q94 0 109 15Q139 12 133 49L110 36L93 44L80 34Z','M47 52Q36 15 73 13L64 4Q125 3 133 49Q95 43 83 29Q68 47 47 52Z','M47 48Q39 11 89 11Q137 11 133 48L113 40L106 29L104 41H68L63 32L61 43Z'][i]+'"/><path d="M74 54v4m32-4v4M83 66q7 8 14 0" fill="none"/>'+(i===2?'<g fill="none" stroke-width="2"><circle cx="74" cy="56" r="11"/><circle cx="106" cy="56" r="11"/><path d="M85 56h10"/></g>':'')+'<path d="M60 64h6m48 0h6" stroke="#f69280"/></g><text x="90" y="106" text-anchor="middle" font-size="18" fill="#213953">★</text></svg></'+(action?'button':'div')+'>'
+return '<'+(action?'button':'div')+' class="kid '+(selected?'chosen':'')+'" style="--c:'+c+'" '+(action?'onclick="'+action+'"':'')+'><span class="sign">'+s+'</span><svg aria-hidden="true" viewBox="0 0 180 145"><ellipse cx="90" cy="134" rx="62" ry="8" fill="#18375422"/><g stroke="#213953" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M79 105v24H66m35-24v24h13" fill="none" stroke-width="8"/><path d="M68 88Q29 72 26 8M112 88Q151 72 154 8" fill="none" stroke-width="11"/><path fill="'+c+'" d="M71 72h38l10 41H61Z"/><g fill="#ffe1bc"><circle cx="26" cy="8" r="9"/><circle cx="154" cy="8" r="9"/><rect x="47" y="16" width="86" height="69" rx="33"/></g><path fill="'+['#6d443a','#233956','#a75a3e','#493c55'][i]+'" d="'+['M47 51Q36 7 87 12Q139 6 133 52L105 32Q78 52 47 51Z','M47 47Q30 29 55 24Q52 6 78 14Q94 0 109 15Q139 12 133 49L110 36L93 44L80 34Z','M47 52Q36 15 73 13L64 4Q125 3 133 49Q95 43 83 29Q68 47 47 52Z','M47 48Q39 11 89 11Q137 11 133 48L113 40L106 29L104 41H68L63 32L61 43Z'][i]+'"/><path class="eyes" d="M74 54v4m32-4v4M83 66q7 8 14 0" fill="none"/>'+(i===2?'<g fill="none" stroke-width="2"><circle cx="74" cy="56" r="11"/><circle cx="106" cy="56" r="11"/><path d="M85 56h10"/></g>':'')+'<path d="M60 64h6m48 0h6" stroke="#f69280"/></g><text x="90" y="106" text-anchor="middle" font-size="18" fill="#213953">★</text></svg></'+(action?'button':'div')+'>'
 }
 const rows=[[["爽","爽朗","開朗明快",1],["塵","灰塵","角落裡的小細節",1],["垢","去垢","一點點清除污垢",1],["鳳","鳳凰","想像中展翅的神鳥",1],["頁","書頁","記錄發現的一頁紙",1],["曝","曝曬","在陽光下晒",1],["涉","涉足","踏進新領域",1],["霾","陰霾","需要陪伴的低潮",1],["暈","光暈","光源四周的柔光",1],["跡","足跡","走過後留下的痕跡",1]],[["編","編排","把材料整理出次序",2],["舒","舒心","讓人心裡自在",2],["茂","茂盛","長得繁密旺盛",2],["藤","藤蔓","沿著支架向上生長的植物",2],["蔓","蔓延","向四周伸展",2],["掀","掀開","打開遮住的東西",2],["悉","洞悉","深入了解",2],["添","增添","為別人多做一點",2],["隙","縫隙","兩物之間的小空間",2],["鬆","放鬆","讓緊張的心情緩和",2],["櫃","書櫃","分類放書的地方",2],["稿","改稿","反覆修整作品",2],["顫","顫抖","緊張時仍願意上場",2],["暮","暮色","傍晚的天色",2],["肩","並肩","一起面對事情",2],["絨","絨毛","細軟溫暖的毛",2],["咂","咂嘴","用嘴細細品味",2],["瀉","傾瀉","大量流出",2],["賴","信賴","相信而願意依靠",2]],[["舍","房舍","讓人安心歇腳的地方",3],["皆","皆大歡喜","大家都開心",3],["緣","緣分","讓人相遇的機會",3],["蓬","蓬勃","充滿活力",3],["飧","晚飧","傍晚的一餐",3],["兼","兼顧","同時照顧幾個方面",3],["樽","酒樽","古人待客用的酒器",3],["酒","酒席","親友團聚的宴席",3],["舊","舊照","留住往日的照片",3],["醅","酒醅","尚未過濾的酒，釀造需要時間",3],["籬","籬笆","保護小園子的圍欄",3],["簡","簡明","簡單又清楚",3],["陋","簡陋","條件有限仍能起步",3],["鎮","鎮定","遇事沉著",3],["濾","過濾","選出需要的部分",3],["潺","潺潺","溪水輕輕流動的聲音",3],["笆","籬笆","守護花草的圍欄",3],["寂","寂靜","安靜無聲",3],["陳","鋪陳","有順序地說明",3]],[["衫","隊衫","代表同一隊的衣裳",4],["肌","肌力","肌肉出力的能力",4],["沸","熱血沸騰","情緒熱烈激動",4],["騰","飛騰","向上飛躍",4],["兀","兀自","仍然繼續",4],["唯","唯一","獨一無二",4],["勺","湯勺","盛湯分給大家的工具",4],["吶","吶喊","大聲喊出來",4],["握","掌握","熟練地運用",4],["抵","抵達","走到目的地",4],["置","配置","安排適當位置",4],["頒","頒獎","肯定別人的努力",4],["屬","歸屬","感到自己是團體的一員",4],["榮","光榮","努力後感到自豪",4],["搞","搞懂","弄清楚",4],["黝","黝黑","深黑色，聯想到戶外練習",4],["襯","襯托","讓別人的優點更明顯",4],["惹","惹人注目","吸引大家的目光",4],["摟","摟抱","用手臂抱住",4]],[["載","記載","用文字留下紀錄",5],["益","助益","給人幫助",5],["副","副手","在旁協助的人",5],["監","監測","持續觀察變化",5],["噪","噪音","需要分辨或排除的雜音",5],["避","避免","事先設法防止",5],["迅","迅速","很快採取行動",5],["滅","撲滅","讓火完全熄止",5],["援","支援","出力幫忙",5],["燒","燃燒","發出光與熱",5],["液","液體","能流動且形狀可變的物質",5],["蝕","侵蝕","一點一滴造成改變",5],["觸","接觸","親自碰到或了解",5],["承","承擔","願意負起責任",5],["陌","陌生","還不熟悉",5],["攝","攝影","用鏡頭記錄",5],["檔","存檔","保存整理好的資料",5],["撈","打撈","設法從水中取出",5],["註","註記","補上說明",5]],[["艇","快艇","快速前進的小船",6],["劃","規劃","預先安排",6],["荒","拓荒","開闢原本未開發的地方",6],["垠","無垠","看不到邊際",6],["宇","宇宙","廣大的未知空間",6],["宙","宇宙","包含無數星體的空間",6],["朽","不朽","長久留存",6],["栽","栽培","細心培育",6],["誌","日誌","按日寫下的紀錄",6],["系","系統","彼此相關的整體",6],["訓","訓練","有目的地練習",6],["械","機械","零件合作運轉的裝置",6],["艙","船艙","船上可容納人或貨物的空間",6],["駕","駕駛","掌控方向前進",6],["凌","凌空","躍向空中",6],["隕","隕石","落到地面的天體碎片",6],["奪","奪得","努力爭取到",6],["億","億萬","非常多",6],["征","遠征","到遠方迎接挑戰",6]],[["勞","勤勞","用心做事",7],["抉","抉擇","比較後做決定",7],["擇","選擇","挑出合適的",7],["跆","跆拳道","重視練習和禮節的運動",7],["抽","抽空","挪出時間",7],["叢","叢書","同類書籍的集合",7],["履","履行","說到做到",7],["蹣","蹣跚","腳步不穩仍向前",7],["跚","蹣跚","走得慢而不穩",7],["灶","爐灶","為人做飯的地方",7],["搔","搔頭","想辦法時抓抓頭",7],["壤","土壤","滋養植物的泥土",7],["苞","花苞","還沒開放的花",7],["芽","萌芽","剛開始生長",7],["衡","衡量","比較輕重",7],["維","維持","讓好習慣延續",7],["犧","犧牲","為了別人有所付出",7],["牲","犧牲","為他人讓出自己的利益",7]],[["怨","抱怨","說出心中的不滿",8],["艾","自怨自艾","為過失懊悔，提醒自己改進",8],["枕","枕頭","讓人安心休息的支撐",8],["臂","臂膀","可以依靠的力量",8],["膝","促膝談心","靠近坐著說心裡話",8],["焰","火焰","燃燒時發出的光和熱",8],["熄","熄燈","關燈讓自己靜下來",8],["惱","苦惱","心裡有想解開的難題",8],["跌","跌倒","失去平衡倒下",8],["鬚","觸鬚","動物感受周圍的器官",8],["剝","剝開","逐層打開",8],["竄","竄出","突然快速跑出",8],["瞬","瞬間","極短的時間",8],["頹","扭轉頹勢","把不利局面轉好",8],["熾","熾熱","非常熱烈",8],["炭","雪中送炭","在急需時伸手幫忙",8],["飢","如飢似渴","迫切想學習",8],["裊","裊裊","煙霧緩緩上升的樣子",8],["緒","頭緒","事情的線索",8]],[["召","號召","呼籲大家一起行動",9],["懸","懸念","讓人想知道答案的疑問",9],["寡","多寡","數量的多少",9],["勃","朝氣蓬勃","很有活力",9],["棍","接力棍","一棒接一棒傳下去",9],["糧","糧食","支撐生活的食物",9],["顛","顛覆","翻轉原來的想法",9],["簸","顛簸","一路上下搖晃",9],["獻","貢獻","拿出力量幫助團體",9],["艘","一艘船","大家一起前進的船",9],["鎖","解鎖","打開原先鎖住的部分",9],["策","對策","應付問題的方法",9],["否","是否","思考對或不對",9],["欠","欠缺","還有可以補強的地方",9],["江","江河","向前奔流的大河",9],["瀰","瀰漫","充滿四周",9],["倉","倉庫","分類存放物品的地方",9],["鞏","鞏固","使基礎更穩固",9],["鼎","鼎力相助","大力幫忙",9]],[["亦","亦師亦友","既是老師也是朋友",10],["傾","傾聽","用心聽人說話",10],["頃","頃刻","很短的時間",10],["猶","猶如","好像，從相似處聯想",10],["墊","鋪墊","先替後面的事做準備",10],["舀","舀水","用勺子取水",10],["複","重複","一次又一次",10],["蕩","迴蕩","聲音來回傳送",10],["勾","勾勒","畫出大致輪廓",10],["篇","篇章","有組織的文字",10],["鉅","鉅作","規模宏大的作品",10],["靡","風靡","受到許多人喜愛",10],["嘖","嘖嘖稱讚","連聲讚美",10],["述","敘述","把事情說清楚",10],["鑼","開鑼","活動正式開始",10],["俐","俐落","做事乾脆",10],["詫","驚詫","對意外發現感到驚奇",10],["莫","莫測","難以預料",10]],[["斥","斥責","嚴厲指出錯誤",11],["肅","嚴肅","認真慎重",11],["遍","一遍遍","一次又一次",11],["玄","玄妙","深奧而有趣",11],["痘","青春痘","成長中常見的皮膚變化",11],["腫","紅腫","提醒我們關心傷處",11],["敷","熱敷","用溫熱物品照護",11],["央","央求","誠懇地提出請求",11],["瞞","不隱瞞","坦白說出來",11],["庭","庭院","家人相聚的院子",11],["徽","隊徽","代表團隊的標誌",11],["袖","捲起衣袖","準備動手做",11],["擤","擤鼻涕","把鼻涕排出來",11],["涕","破涕為笑","從哭泣轉為笑",11],["鎂","鎂光燈","拍照時用的強光",11],["泛","泛黃","慢慢變黃",11],["枇","枇杷","可與人分享的水果",11],["杷","枇杷","一種果實多汁的水果",11]],[["拮","拮据","手頭不寬裕",12],["据","拮据","可用的錢有限",12],["仿","仿寫","參照範例練習寫作",12],["辯","辯解","說明自己的理由",12],["咳","咳嗽","喉頭不適時發出的聲音",12],["熬","熬過","度過困難",12],["徒","徒然","沒有得到預期效果",12],["啜","啜泣","小聲地哭",12],["泣","泣不成聲","哭得說不出話",12],["酣","酣睡","睡得很熟",12],["抄","抄寫","照著文字寫",12],["昨","昨日","今天的前一天",12],["憊","疲憊","身心很累",12],["瘦","清瘦","身形偏瘦",12],["懊","懊悔","後悔做過的事",12],["悔","反悔","改變原先的心意",12],["撫","安撫","讓心情安定",12],["躡","躡手躡腳","放輕動作不打擾人",12],["吁","氣喘吁吁","累得大口呼吸",12]]],names=["在天晴了的時候","珍珠鳥","客至","贏得喝采的輸家","哇！原來如此","登月先鋒","明智的抉擇","飢渴好「火」伴","火燒連環船","戲術","紀念照","少年筆耕"]
-const groups=[
-['走進未知的地方','勇於嘗試','敢於探索','就算不知道結果，你也願意先走一步。','涉陌荒征 艇駕江垠 宇宙億莫 掀顛芽蔓','第一次走的新路|開船駛向遠方|抬頭看無邊的星空|翻開全新的一頁'],
-['讓大家聽見我的聲音','勇於表達','敢說心裡話','你願意把想法說清楚，也能開口邀請別人。','吶鑼蕩 召央辯 爽瞞斥 瀉靡惹','響亮的開場聲|站起來提出意見|坦白說出心裡話|把熱情傳給全班'],
-['在人前跨出一步','勇敢','有膽量','你也會緊張，還是願意讓別人看見你的努力。','騰凌鳳 鎂曝唯 顫迅俐 竄駕','展翅飛起來|站到聚光燈下|深呼吸後立刻上場|從起點衝出去'],
-['把熱情帶給全班','熱情','熱心投入','遇到喜歡的事，你會全心投入，還能帶動身邊的人。','焰燒熾 沸勃蓬 爽瀉 召鑼','點亮一團火|球場上充滿活力|暢快地分享心情|招呼大家一起開始'],
-['陪人度過低潮','體貼','善解人意','你能留意別人的心情，讓對方有安心說話的空間。','傾膝怨 撫涕啜泣 舒鬆霾枕 躡絨摟','坐下來慢慢聽|陪朋友從哭到笑|讓緊張的人鬆口氣|放輕動作陪在身邊'],
-['在需要時伸出手','助人','樂於幫忙','你會注意誰需要幫忙，並且真的動手做。','援臂鼎炭 敷腫咳擤 益抽犧牲 添瘦痘','伸出有力的手|照顧不舒服的同學|抽出自己的時間|多問一句最近好嗎'],
-['讓每個人都有位置','團結','同心協力','你想讓每個人都能參與，也重視一起完成的感覺。','屬徽衫 肩艘艙副 賴緣皆亦 獻襯墊頒','穿上同一件隊服|和隊友並肩前進|認識值得信任的朋友|在幕後成就隊友'],
-['把溫暖分享出去','關懷','關心照顧','你常用生活中的小事，讓別人感受到自己被放在心上。','舍庭籬笆 灶勺舀飧 糧枇杷樽酒 壤瀰嘖','留一個安心的角落|盛一碗熱湯|分享桌上的食物|用鼓勵滋養別人'],
-['留意容易錯過的小事','細心','仔細','你會停下來看或聽，發現細小的變化。','瞬頃暈暮 潺寂噪裊 隙塵鬚觸 監液隕咂','留住一瞬間的光|靜下來聽周圍|靠近看微小的地方|觀察事物的變化'],
-['把事情整理清楚','有條理','井然有序','你會把零散的資料分門別類，讓人一看就懂。','編劃系置 簡述陳篇 櫃檔倉叢 濾兼','安排事情的先後|把經過說清楚|幫資料找到位置|挑出真正重要的部分'],
-['解開一個疑問','善於思考','肯動腦筋','你會比較線索和不同做法，再決定怎麼做。','緒鎖剝械 策擇抉衡 悉搞詫玄 懸否搔寡','順著線索解開謎題|比較方法再選擇|終於弄懂為什麼|提出一個好問題'],
-['回頭看看走過的路','反思','回顧省察','你會回想經過，從經驗中找出下次可以改變的小地方。','跡攝舊泛勾猶 頁誌註載 鎮熄肅避 惱懊悔徒昨','翻看以前的照片|寫下自己的故事|安靜想一想|從失誤裡學習'],
-['每天多練一點','勤奮','勤勉','你願意一次次練習，讓生疏的動作慢慢變熟。','握訓肌跆 遍複稿抄 鞏維勞黝 飢仿袖','把動作練熟|把作品改了又改|每天鞏固基本功|捲起袖子學新東西'],
-['跌倒後再站起來','堅韌','有韌性','路不順時，你知道可以慢下來、休息，再重新出發。','跌頹艾 蹣跚簸 熬憊吁酣 陋欠拮据','從跌倒的地方站起來|走過搖晃的路|累了休息再出發|用有限的材料完成挑戰'],
-['照顧一點點的進步','耐心','有耐性','你能等候成果，也願意在看不到變化時繼續照顧它。','苞栽茂 藤朽醅 垢蝕撈 兀維','等一朵花慢慢開|看藤蔓一天天長高|一點一點清理難題|一直做同一件小事'],
-['把答應的事做到','負責','盡責','你會把分內的工作做好，讓夥伴可以放心交給你。','承履棍 抵征 榮奪鉅 滅袖','接好交到手上的棒子|走到約定的終點|完成值得自豪的作品|動手解決最後的麻煩']]
-const stages=['今年的風景','我與別人的故事','我的冒險旅程','藏在心裡的我','走過這一年的我']
-const qs=[
-['如果今年的你是一種天氣，你覺得自己最像什麼？','陽光燦爛的大晴天','偶爾下雨、偶爾放晴的午後','看不清楚前方的大霧','經歷暴風雨後出現的彩虹'],
-['如果把這一年拍成電影，你會幫它取什麼名字？','《沒想到我也可以》','《那些說不出口的話》','《跌跌撞撞也要向前走》','《原來平凡也很好》'],
-['下課時，好朋友和別人玩得很開心，沒注意到你。你會怎麼做？','主動跑過去加入他們','有點難過，但假裝沒事','找其他同學一起玩','趁機做自己喜歡的事'],
-['神奇的垃圾桶可以讓你丟掉一樣東西。你最想丟掉什麼？','害怕失敗的心情','和別人比較的習慣','一直拖延的毛病','一段不愉快的回憶'],
-['闖關時，眼前出現一隻超強的怪獸。你會怎麼做？','直接挑戰，輸了再說','找其他玩家組隊','先觀察怪獸的弱點','回去練等，準備好了再來'],
-['花了很多時間準備，結果卻比預期差很多。當下你會怎麼想？','好不甘心，我一定要再試一次！','是不是我真的不夠好？','到底是哪裡出了問題？','先讓自己休息一下吧！'],
-['神祕商店免費送你一件魔法道具，你會選哪一件？','讓自己不再害怕的勇氣披風','能聽見別人心聲的耳機','可以暫停時間的手錶','能讓自己重新開始的橡皮擦'],
-['如果有一句話能讓別人更了解你，你希望是哪一句？','其實我沒有看起來那麼勇敢','其實我很在意別人怎麼看我','其實我已經很努力了','其實我有很多想法，只是不知道怎麼說'],
-['你有一張時光旅行券，想回到今年的哪個時刻？','一個讓我非常開心的時刻','一個我做錯決定的時刻','一個我沒有勇氣嘗試的時刻','一個當時很平凡，現在卻很想念的時刻'],
-['如果能留一句話給一年前的自己，你會說什麼？','勇敢一點，你比自己想像中更厲害','珍惜身邊的人，有些時光不會再回來','不用急，慢慢來也沒有關係','辛苦了，謝謝你沒有放棄']]
-const keys=[
-['3 0','15 7','10 11','13 14'],
-['2 0','1 11','13 12','8 15'],
-['5 6','4 11','0 5','15 3'],
-['2 0','15 14','9 12','7 5'],
-['0 2','6 5','10 8','12 14'],
-['13 12','15 11','10 9','14 5'],
-['2 0','4 5','8 9','11 0'],
-['2 8','4 6','12 3','1 9'],
-['3 8','11 9','0 2','8 7'],
-['2 1','7 6','14 15','13 12']]
-const profiles=[
-['涉征宇','未知世界的探路人','探索、嘗試、開拓','這一年，有些路你還沒走過。想去看看、願意再給自己一次機會，就是出發的起點。','下一次好奇時，先試一小步就好。'],
-['吶蕩召','心聲收藏家','表達、訴說、傾吐','有些心裡話還在找出口。你可以先寫下來，等準備好了，再說給信任的人聽。','小小聲說出的真心話，也值得被聽見。'],
-['騰凌顫','跨出一步的冒險家','勇氣、膽量、膽識','你在意自己能不能跨出那一步。心裡有點怕，和想試試看的念頭，可以同時存在。','起跳之前，先讓自己好好站穩。'],
-['焰勃爽','快樂點燈人','熱情、熱忱、熱心','你記得那些讓心情亮起來的片刻。回想一下，當時是誰陪著你，或是你做了什麼？','把那份開心留下來，明天還能再點亮一次。'],
-['傾膝撫','細膩的聆聽者','傾聽、聆聽、細聽','你很在意人和人之間的感受。有時想聽懂別人的心情，有時也希望自己的心情有人懂。','留一點時間，也聽聽自己的聲音。'],
-['援臂炭','夥伴的補給員','幫忙、支援、協助','遇到關卡時，你看見了彼此幫忙的可能。伸手幫人和開口求助，都能讓兩個人一起走下去。','有人拉你一把時，也可以放心握住他的手。'],
-['肩屬賴','並肩前進的隊友','合作、協力、攜手','你在乎能不能跟夥伴一起走。想加入一場遊戲，或找人一起挑戰，都是靠近彼此的方式。','一句「我可以一起嗎？」也能開啟一段故事。'],
-['舒鬆緣','溫暖時光守護者','珍惜、珍視、愛惜','你想留住舒服自在的時光，也想讓難受的事情慢慢過去。這些選擇提醒你，什麼值得放在心上。','今天就把一句謝謝送給想念的人吧。'],
-['瞬跡攝','時光攝影師','觀察、留意、察看','你想讓時間慢一點，好看清平凡日子裡的小細節。一個笑容、一段放學路，都可能是你想珍藏的畫面。','記下一件小事，替今天留一張文字照片。'],
-['劃編簡','思緒整理師','安排、規劃、籌劃','心裡有很多事時，你可能需要一個好開頭。把想法排一排，先挑一件現在能做的事。','今天只完成第一步，也算開始了。'],
-['緒策衡','線索偵探','思考、思索、琢磨','面對看不清楚的事，你想找到原因。試著把大問題拆成小問題，先找一條能跟下去的線索。','一個好問題，常常就是答案的開頭。'],
-['頁誌昨','故事改寫家','回顧、回想、回望','你想回到某個時刻，看看當時還能怎麼做。記得替當時的自己想一想，那時你已經知道哪些事？','故事翻到下一頁，你還可以寫下新的選擇。'],
-['握訓鞏','默默練功的玩家','勤奮、勤勉、用功','你記得自己花過的時間。即使成績還沒跟上，練習時多懂一點、多會一步，都值得記下來。','把今天會做、去年還不會的事寫下來吧。'],
-['熬履抵','默默前進的冒險家','堅持、堅忍、堅韌','有些日子可能很難熬。累了可以停一停，或找人一起想辦法。','那些你以為只是撐過去的日子，也藏著成長。'],
-['芽苞栽','耐心的小園丁','耐心、耐性、耐心等候','你願意留點時間給自己。種子在發芽以前，會先在土裡長根。有些進步也要過一陣子才看得見。','照自己的速度長大，也會迎來開花的一天。'],
-['鎮寂唯','自己步調的領航員','平靜、安定、沉著','看見別人的進度時，你也許會懷疑自己。先停一下，想想哪一件事是你真心喜歡、想為自己做的。','不必跟誰比快，你可以走自己的路。']]
-const cues=[
-'涉4a8c 蔓2c0a 掀6d4a 陌2c6a 艇0b4a 荒1a6d 垠0c6c 宇6c8a 宙0c8d 駕4a9a 億1a8a 征4d8c 顛6d9a 江0b8d 莫0c4a',
-'瀉0b7d 吶1b7d 惹2a7b 召2a4b 蕩7d8d 靡0a2a 鑼4a7d 斥5a7d 央6b7d 瞞1b7a 辯5c7d',
-'鳳0d1a 曝0a7a 顫7a8c 騰1a9a 迅4a3c 凌0c9a 竄4a6a 俐3c9a 鎂1a7b',
-'爽0a2d 蓬1a8a 沸4a8a 燒0a7c 焰0a8a 熾5a8a 勃0a9d',
-'霾0c2b 絨6b9b 摟2b9b 怨2b5a 枕5d6b 膝6b7d 傾6b7b 涕0d2b 啜1b2b 泣0b2b 撫6b7a 躡2b7b',
-'添2c4b 益4b9b 援4b6b 抽4b6c 犧4b7c 牲4b8d 臂4b7a 炭0d4b 鼎4b9a 痘3b6b 腫5b6b 敷3d6b 擤0b6b 咳6b7c 瘦5d7b',
-'肩2a4b 賴4b7b 皆2a8a 衫1a2a 頒4b8a 屬2b4b 襯2a3b 副2a5c 艙0c2a 獻2a5a 艘0b2a 亦2a7d 墊2a5d 徽2a9b',
-'舒1d9b 鬆5d9b 舍1d8d 緣8d9b 飧6c9b 樽1d8a 酒8a9b 籬2d9b 笆2d8d 勺0b9b 灶0a9b 壤3b9b 糧7c9b 瀰0c9b 舀0b8a 嘖1a9b 庭0a8d 枇6b8d 杷2c8d',
-'塵2d4c 暈0a6c 跡6c8d 隙1d6c 暮0b6c 咂1d4c 潺0b4c 監4c5c 噪2d8d 液0b5c 觸6b4c 攝6c8a 隕4c8d 鬚4c7b 瞬1d8d 裊0c8d 頃6c7a',
-'編3c7d 櫃2d3c 兼3c4b 簡1d3c 濾3c5c 陳5c8b 置3c7a 檔3c7b 劃3c4c 系3c1b 叢2d7d 倉3c6c 篇6c7d 述7d8c',
-'悉4c6b 搞5c6d 械4c6c 抉5c8c 擇4c8b 搔0c7a 衡3b5c 剝4c6d 緒0c5c 懸0c7d 寡3b4c 鎖1a5c 策4c9a 否4c5b 詫1a4c 玄0c8c',
-'頁6d8b 舊6d8d 載7d8d 避3a8b 註6c8b 誌1b8d 熄5d8b 惱5b8b 猶1b8c 勾7d8b 肅4c8c 泛3d6d 徒5b6d 昨6d9b 懊3d8b 悔8b9a',
-'稿4d7d 肌4d5a 握4d7c 黝0a4d 訓4d9d 勞7c9d 跆4d6a 維4d9c 飢4d5c 鞏4d8c 複5a7c 遍1c4d 袖3c7c 仿4c7c 抄6c7c',
-'陋0c9d 抵1a9d 履3c9d 蹣1c9c 跚1c5d 艾5b9d 跌1c5a 頹0d5a 簸0b1c 欠3a5a 拮0c1c 据1c6c 熬1c9d 酣5d9d 憊5d7c 吁1c7c',
-'垢3d9c 茂0a9c 藤4d8d 醅1d9c 兀5a9c 蝕0b9c 撈5c9c 朽8d9c 栽7c9c 苞6d9c 芽0d9c',
-'鎮3b9c 寂1d2d 唯2d3b 榮1a3b 滅3d5d 承7c9a 奪3b5a 棍4b3d 鉅1a7c']
-const code=c=>Number(c[0])*4+'abcd'.indexOf(c[1])
-const pools=cues.map((s,i)=>s.split(' ').map((v,j)=>[v[0],code(v.slice(1,3)),code(v.slice(3)),j]))
-function match(i){
-let hits=pools[i].filter(([w,u,v])=>a[u>>2]===u%4&&a[v>>2]===v%4)
-if(!hits.length)return profiles[i][0][0]
-return hits.sort(([w,u,v],[z,r,s])=>Number("衫副燒艙裊勃艘亦頃墊述否拮憊隕".includes(z))-Number("衫副燒艙裊勃艘亦頃墊述否拮憊隕".includes(w)))[0][0]}
 
-
-const all=rows.flat(),by=Object.fromEntries(all.map(x=>[x[0],x]))
-let a=[],story='',pick='',rank=[],profile=0,ranking=[],done=false
+const chapters=[["今年的風景",["如果今年是一張風景照，你會選哪一張？","第一次爬上的山頂","一起躲雨的屋簷","通往森林的小徑","雨後冒出的嫩芽"],["如果把今年拍成電影，片名會是什麼？","《沒想到我也可以》","《還好有你在》","《轉角的祕密》","《慢慢來也很好》"],["03你想把哪一刻留在畫面裡？","03踏出第一步的瞬間","10夥伴在背後喊加油","43終於找到方法的時候","50發現自己不怕了"],["15照片裡還有一個空位，你想留給誰？","15聽我說完心事的人","13一直陪我練習的人","12和我一起探險的朋友","51那個也需要鼓勵的自己"],["24有一個細節只有你注意到，那會是什麼？","24牆角一行神祕小字","21朋友悄悄露出的笑容","42前後兩張照片的差別","25以前沒看過的天空"],["53如果為這個畫面配一句話，你會選哪句？","53慢也有慢的好","35我又多走了一步","54有些事現在才懂","01謝謝當時願意開口的我"]],["我與別人的故事",["下課時，好友和別人玩得很開心，沒注意到你。你會怎麼做？","主動問能不能加入","有點難過，先不說","找其他同學一起玩","去做自己喜歡的事"],["分組時，你的點子被大家跳過了。你最可能怎麼做？","找機會再說一次","假裝沒事，心裡有點悶","問問旁邊的同學怎麼想","先把自己的想法畫下來"],["01你準備開口了，想用哪句話開始？","01我也想試試，可以嗎？","12你們最喜歡哪個部分？","41我們可以輪流嗎？","05我有點緊張，等我一下"],["51回家後，那份悶悶的感覺還在。你想怎麼陪自己？","45想想自己最在意什麼","10找信任的人聊聊","52做點喜歡的事換個心情","53先睡一覺，明天再想"],["12對方說「好啊」，你最期待接下來發生什麼？","21一起發明新玩法","15聽見對方真正的想法","04試試看由我帶頭","31一起完成一件困難的事"],["54一個人待一會兒時，你最想做什麼？","25發呆看窗外","42畫出腦中的點子","35繼續昨天沒做完的事","51寫下還沒說出口的心情"]],["我的冒險旅程",["遊戲裡出現超強的怪獸，你會怎麼做？","直接挑戰，輸了再說","找隊友一起闖關","先觀察怪獸的弱點","回去練等，再來挑戰"],["明天要在全班面前展示作品，偏偏今天試演失敗了。你會怎麼做？","馬上再試一遍","請同學當我的練習夥伴","找出剛才卡住的地方","拆成幾小段慢慢練"],["03第一次嘗試沒成功，你最想對自己說什麼？","30再給自己一次機會","50敢試就已經很不容易","42先看看哪裡可以改","13找人陪我再來一次"],["13隊友也遇到了困難，你會先做什麼？","15聽他說卡在哪裡","04示範一次給他看","31陪他練到順手","24一起研究新方法"],["42你發現一個可能的原因，接下來呢？","20做個小實驗","43一次改一個地方","41跟同伴交換看法","52先放一放，換個角度"],["34練習到一半，有點累了。什麼會讓你想繼續？","35看到一點點進步","13有人陪我一起做","23想知道下一關是什麼","53休息夠了自然會想再試"]],["藏在心裡的我",["神祕商店免費送你一件道具，你想帶走哪件？","勇氣披風","聽見心聲的耳機","暫停時間的手錶","重新開始的橡皮擦"],["哪一句話最能讓別人了解你？","其實我也有害怕的時候","其實我很在意別人的感受","其實我需要多一點時間","其實有些事我想重來"],["05如果害怕的感覺小了一點，你最想做什麼？","01說出真正的想法","02報名沒試過的活動","03再挑戰失敗過的事","50承認有些事我需要幫忙"],["14如果能聽見一句真心話，你最希望是哪句？","15和你在一起很自在","13我看見你有多努力","10謝謝你願意站出來","12你的想法讓我看到新可能"],["54如果多出一個完全屬於你的下午，你會怎麼過？","52不排行程，好好休息","24研究一直想弄懂的事","31替朋友準備一份驚喜","43整理最近堆在一起的事"],["45再給你一次機會，你最想改變哪件事？","04早一點說出我的意見","11先聽對方說完","34提早開始準備","55少責怪自己一點"]],["走過這一年的我",["時光旅行券只能用一次。你想回到哪一天？","第一次跨出舒適圈的那天","和重要的人一起笑的那天","做了一個艱難決定的那天","很累卻撐過來的那天"],["年底的魔法垃圾桶可以讓你放下一件事。你想放下什麼？","害怕失敗的心情","和別人比較的習慣","反覆想著做錯的決定","什麼都要撐到最後的壓力"],["02給一年前的自己寄一張明信片，你會寫什麼？","02去試試看，會有驚喜","30跌倒後還有下一次","05你可以帶著緊張出發","14記得謝謝幫你打氣的人"],["15回頭看這一年，你最想珍惜什麼？","11有人願意聽我說話","51能做自己的時光","23一起發現新事物的快樂","01主動認識朋友的勇氣"],["42如果能留下一個提醒，你會選哪句？","45每個決定都有當時的理由","24多問一句為什麼","01勇敢說出不同的想法","34一步一步試，答案會更清楚"],["35走到今年的終點，你想對自己說什麼？","35謝謝你沒有放棄","53累了也可以停下來","41記住一路上幫過你的人","20下一站也有新風景"]]],
+meanings=[["騰","ㄊㄥˊ","飛騰／向上飛起","跨出第一步的我","勇氣、膽量","起跳前的那一蹲，也在為你蓄積力量。"],["吶","ㄋㄚˋ","吶喊／大聲呼喊","為夥伴發聲的我","鼓舞、激勵","你的一聲加油，也許正是隊友需要的力量。"],["涉","ㄕㄜˋ","涉足／進入某處或接觸某個領域","敢走新路的我","嘗試、探索","沒走過的路，先走一小段就好。"],["征","ㄓㄥ","遠征／到遠方迎接挑戰","帶著目標出發的我","進取、奮發","大目標也能從今天這一步開始。"],["抉","ㄐㄩㄝˊ","抉擇／在幾個選項之間做決定","敢做決定的我","果斷、決斷","選一條自己想走的路，沿途也能調整方向。"],["芽","ㄧㄚˊ","萌芽／種子開始長出新芽","勇敢破土的芽","萌發、萌生","即使還有點害怕，你也能探出頭看看。"],["援","ㄩㄢˊ","支援／提供力量幫助別人","伸手接住夥伴的我","幫助、協助","有時候最有用的一句話，是「要我陪你嗎？」"],["傾","ㄑㄧㄥ","傾聽／專心聽人說話","細膩的聆聽者","傾聽、聆聽","聽見別人之前，也別忘了聽聽自己。"],["緣","ㄩㄢˊ","緣分／讓人彼此相遇的機會","珍藏相遇的我","相遇、相逢","打一聲招呼，可能就是下一段友誼的開頭。"],["肩","ㄐㄧㄢ","並肩／肩挨著肩，也表示一起行動","一路同行的夥伴","合作、協力","有人和你一起走，路就不顯得那麼長。"],["衡","ㄏㄥˊ","衡量／比較事情的輕重得失","懂得換位思考的我","體諒、諒解","把彼此的想法都放上天平，也留個位置給自己。"],["舒","ㄕㄨ","舒心／心裡感到安適","讓人自在的我","安心、寬心","有人願意陪著安靜坐一會兒，也很好。"],["掀","ㄒㄧㄢ","掀開／把蓋住的東西打開","揭開謎底的我","探究、探索","好奇心就像一隻手，輕輕掀開未知的一角。"],["觸","ㄔㄨˋ","接觸／碰到或開始了解一件事","走近別人世界的我","認識、了解","靠近一點，可能會發現對方沒說出口的心情。"],["宇","ㄩˇ","宇宙／包含星球在內的廣大空間","星空探險家","好奇、求知","一個小小的為什麼，也可以通往很大的世界。"],["藤","ㄊㄥˊ","藤蔓／能攀附或蔓延的植物","繞個彎也能長大的我","探索、尋找","藤蔓繞過牆角，也能找到陽光。"],["緒","ㄒㄩˋ","頭緒／能幫忙理清事情的線索","線索偵探","思索、琢磨","不必一次解開整團線，先找一個線頭。"],["瞬","ㄕㄨㄣˋ","瞬間／極短的時間","收集微光的我","留意、留心","一個短短的瞬間，也值得被好好記住。"],["抵","ㄉㄧˇ","抵達／到達目的地","一步步抵達的我","堅持、堅守","回頭看看，起點已經離你很遠了。"],["履","ㄌㄩˇ","履行／實際做到答應的事","守住約定的我","守信、守約","答應別人的事很重要，答應自己的休息也算數。"],["訓","ㄒㄩㄣˋ","訓練／有目標地練習","反覆試驗的我","練習、操練","每一次試驗，都讓你多知道一種可能。"],["熬","ㄠˊ","熬過／忍受並度過難熬的時間","默默前進的冒險家","堅韌、堅毅","那些你以為只是撐過去的日子，也藏著成長。"],["握","ㄨㄛˋ","掌握／能夠了解並熟練地運用","默默練功的玩家","熟練、純熟","今天多會的一小步，就是你握在手裡的成果。"],["芽","ㄧㄚˊ","萌芽／種子開始長出新芽","雨後重新發芽的我","復原、恢復","有時候，停下來喝口水也是長大的方式。"],["策","ㄘㄜˋ","對策／解決問題的方法","邊想邊試的我","方法、辦法","把想法拿來試一試，就能知道下一步。"],["兼","ㄐㄧㄢ","兼顧／同時照顧幾個方面","顧到彼此的我","周到、周全","想到別人的同時，也可以照顧自己的需要。"],["悉","ㄒㄧ","洞悉／深入了解","看見細節的我","理解、明白","多看一眼，有時就多懂了一點。"],["劃","ㄏㄨㄚˋ","規劃／事先擬出計畫","把大事拆小的我","計畫、安排","把一件大事拆成今天能完成的小事。"],["衡","ㄏㄥˊ","衡量／比較事情的輕重得失","慎重的思考者","斟酌、考量","給自己一點時間，選擇才有機會變清楚。"],["頁","ㄧㄝˋ","書頁／書本裡的一頁","年度故事收藏家","回顧、回想","翻過這一頁，你還能寫下新的選擇。"],["唯","ㄨㄟˊ","唯一／只有一個","照自己步調的我","獨特、特別","不用和誰一樣，你的位置只有你能站。"],["撫","ㄈㄨˇ","安撫／讓心情安定下來","溫柔照顧自己的我","安慰、慰藉","也把平常鼓勵朋友的話，留一句給自己。"],["寂","ㄐㄧˊ","寂靜／安靜無聲","安靜發現世界的我","寧靜、安靜","安靜下來，才聽得見自己真正好奇的事。"],["芽","ㄧㄚˊ","萌芽／種子開始長出新芽","等待發芽的小園丁","耐心、耐性","種子長根的時候，地面上還看不出來。"],["鎮","ㄓㄣˋ","鎮定／遇事沉著而不慌張","先停一下的我","沉著、冷靜","慢慢呼吸，先替自己留一點思考的空間。"],["鬆","ㄙㄨㄥ","放鬆／使緊張的狀態緩和下來","會替自己留白的我","放鬆、舒緩","休息不用等到所有事情都做完。"]],
+zh=[["ㄕㄨㄤˇ","ㄔㄣˊ","ㄍㄡˋ","ㄈㄥˋ","ㄧㄝˋ","ㄆㄨˋ","ㄕㄜˋ","ㄇㄞˊ","ㄩㄣˋ","ㄐㄧ"],["ㄅㄧㄢ","ㄕㄨ","ㄇㄠˋ","ㄊㄥˊ","ㄇㄢˋ","ㄒㄧㄢ","ㄒㄧ","ㄊㄧㄢ","ㄒㄧˋ","ㄙㄨㄥ","ㄍㄨㄟˋ","ㄍㄠˇ","ㄔㄢˋ","ㄇㄨˋ","ㄐㄧㄢ","ㄖㄨㄥˊ","ㄗㄚ","ㄒㄧㄝˋ","ㄌㄞˋ"],["ㄕㄜˋ","ㄐㄧㄝ","ㄩㄢˊ","ㄆㄥˊ","ㄙㄨㄣ","ㄐㄧㄢ","ㄗㄨㄣ","ㄐㄧㄡˇ","ㄐㄧㄡˋ","ㄆㄟ","ㄌㄧˊ","ㄐㄧㄢˇ","ㄌㄡˋ","ㄓㄣˋ","ㄌㄩˋ","ㄔㄢˊ","ㄅㄚ","ㄐㄧˊ","ㄔㄣˊ"],["ㄕㄢ","ㄐㄧ","ㄈㄟˋ","ㄊㄥˊ","ㄨˋ","ㄨㄟˊ","ㄕㄠˊ","ㄋㄚˋ","ㄨㄛˋ","ㄉㄧˇ","ㄓˋ","ㄅㄢ","ㄕㄨˇ","ㄖㄨㄥˊ","ㄍㄠˇ","ㄧㄡˇ","ㄔㄣˋ","ㄖㄜˇ","ㄌㄡˇ"],["ㄗㄞˇ","ㄧˋ","ㄈㄨˋ","ㄐㄧㄢ","ㄗㄠˋ","ㄅㄧˋ","ㄒㄩㄣˋ","ㄇㄧㄝˋ","ㄩㄢˊ","ㄕㄠ","ㄧㄝˋ","ㄕˊ","ㄔㄨˋ","ㄔㄥˊ","ㄇㄛˋ","ㄕㄜˋ","ㄉㄤˇ","ㄌㄠ","ㄓㄨˋ"],["ㄊㄧㄥˇ","ㄏㄨㄚˋ","ㄏㄨㄤ","ㄧㄣˊ","ㄩˇ","ㄓㄡˋ","ㄒㄧㄡˇ","ㄗㄞ","ㄓˋ","ㄒㄧˋ","ㄒㄩㄣˋ","ㄒㄧㄝˋ","ㄘㄤ","ㄐㄧㄚˋ","ㄌㄧㄥˊ","ㄩㄣˇ","ㄉㄨㄛˊ","ㄧˋ","ㄓㄥ"],["ㄌㄠˊ","ㄐㄩㄝˊ","ㄗㄜˊ","ㄊㄞˊ","ㄔㄡ","ㄘㄨㄥˊ","ㄌㄩˇ","ㄇㄢˊ","ㄕㄢ","ㄗㄠˋ","ㄙㄠ","ㄖㄤˇ","ㄅㄠ","ㄧㄚˊ","ㄏㄥˊ","ㄨㄟˊ","ㄒㄧ","ㄕㄥ"],["ㄩㄢˋ","ㄧˋ","ㄓㄣˇ","ㄅㄧˋ","ㄒㄧ","ㄧㄢˋ","ㄒㄧˊ","ㄋㄠˇ","ㄉㄧㄝˊ","ㄒㄩ","ㄅㄛ","ㄘㄨㄢˋ","ㄕㄨㄣˋ","ㄊㄨㄟˊ","ㄔˋ","ㄊㄢˋ","ㄐㄧ","ㄋㄧㄠˇ","ㄒㄩˋ"],["ㄓㄠˋ","ㄒㄩㄢˊ","ㄍㄨㄚˇ","ㄅㄛˊ","ㄍㄨㄣˋ","ㄌㄧㄤˊ","ㄉㄧㄢ","ㄅㄛˇ","ㄒㄧㄢˋ","ㄙㄠ","ㄙㄨㄛˇ","ㄘㄜˋ","ㄈㄡˇ","ㄑㄩㄝ","ㄐㄧㄤ","ㄇㄧˊ","ㄘㄤ","ㄍㄨㄥˇ","ㄉㄧㄥˇ"],["ㄧˋ","ㄑㄧㄥ","ㄑㄧㄥˇ","ㄧㄡˊ","ㄉㄧㄢˋ","ㄧㄠˇ","ㄈㄨˋ","ㄉㄤˋ","ㄍㄡ","ㄆㄧㄢ","ㄐㄩˋ","ㄇㄧˇ","ㄗㄜˊ","ㄕㄨˋ","ㄌㄨㄛˊ","ㄌㄧˋ","ㄔㄚˋ","ㄇㄛˋ"],["ㄔˋ","ㄙㄨˋ","ㄅㄧㄢˋ","ㄒㄩㄢˊ","ㄉㄡˋ","ㄓㄨㄥˇ","ㄈㄨ","ㄧㄤ","ㄇㄢˊ","ㄊㄧㄥˊ","ㄏㄨㄟ","ㄒㄧㄡˋ","ㄒㄧㄥˇ","ㄊㄧˋ","ㄇㄟˇ","ㄈㄢˋ","ㄆㄧˊ","ㄆㄚˊ"],["ㄐㄧㄝˊ","ㄐㄩ","ㄈㄤˇ","ㄅㄧㄢˋ","ㄎㄜˊ","ㄠˊ","ㄊㄨˊ","ㄔㄨㄟˋ","ㄑㄧˋ","ㄏㄢ","ㄔㄠ","ㄗㄨㄛˊ","ㄅㄟˋ","ㄕㄡˋ","ㄠˋ","ㄏㄨㄟˇ","ㄈㄨˇ","ㄋㄧㄝˋ","ㄒㄩ"]]
+const traits=['勇氣','同理心','好奇心','堅持力','思考力','自我接納']
+const roles=['小焰','小光','小澄','小芽'],themes=['珊瑚橘','向日黃','晴空藍','嫩葉綠']
+const mood=['你願意試試還不熟悉的事。','你留意身邊的人，也在意彼此能不能好好相處。','遇到不熟悉的事，你會想靠近看看。','碰到卡住的地方，你會想找個方式繼續。','你會先找線索，再想下一步。','你想替自己留一點呼吸的空間。']
+const inner=['或許你想有人相信你有勇氣，也容許你偶爾害怕。','或許你希望有人願意聽完，再給你意見。','你可能需要一點自由，去追問自己真正在意的事。','也許你想讓人看見結果背後的那些練習。','有時你需要時間，把腦中的好幾條線慢慢理清。','能不用和別人比較，照自己的速度走，可能對你很重要。']
+const grow=['下次遇到想試的事，先給自己一次舉手的機會。','下次聊天，試著問一句「你希望我怎麼陪你？」','把這週最想知道答案的一個問題記下來。','挑一件想練習的事，試著每天做五分鐘。','遇到難題，先分開寫下已知的事和想知道的事。','留一小段不用趕進度的時間，好好休息。']
+const by=Object.fromEntries(rows.flatMap((r,i)=>r.map(([w,t,d,l],j)=>[w,{w,t,d,l,z:zh[i][j]}])))
+const tier=w=>!meanings.some(m=>m[0]===w)?'延伸聯想':'芽藤宇頁瞬肩征騰寂'.includes(w)?'象徵意象':'核心代表'
+const $=id=>document.getElementById(id)
+let a,seed,partner=0,tone=0,pick,rank,score,done,nick='',story='',wish='',busy=false
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 function show(html){game.innerHTML='<section>'+html+'</section>';window.scrollTo(0,0)}
-function home(){a=[];story='';pick='';done=false;info.textContent='展開課名，點選生字看詞義。';show('<span class="chip">五關冒險　✦　十片文字碎片</span><h1>尋找我的年度密碼</h1><p>回到今年的十個時刻，找出一個能說出你故事的字。</p><div class="stage hero">'+[...'年度密碼'].map((s,i)=>kid(i,s)).join('')+'</div><button class="go" onclick="ask(0)">出發收集碎片　→</button><small>全冊 12 課・216 字　｜　可略過任何一題　｜　答案只留在本頁</small>')}
-function pieces(n){return '<div class="pieces" aria-label="已收集 '+n+' 片">'+[...'這一年我慢慢認識自己'].map((c,i)=>'<i class="'+(i<n?'got':'')+'">'+(i<n?c:'◇')+'</i>').join('')+'</div>'}
-function ask(n){done=false;info.textContent='展開課名，點選生字看詞義。';let q=qs[n];show(pieces(n)+'<span class="chip">第 '+(1+(n>>1))+' 關　'+stages[n>>1]+'</span><p class="mini">第 '+(n+1)+' 題 / 10</p><h2>'+q[0]+'</h2>選最接近你的牌子，沒有標準答案<div class="stage">'+[0,1,2,3].map(i=>kid(i,q[i+1],'answer('+n+','+i+')',a[n]===i)).join('')+'</div><button onclick="'+(n?'ask('+(n-1)+')':'home()')+'">← '+(n?'上一題':'回首頁')+'</button><button onclick="answer('+n+',-1)">略過這題 →</button><small>略過也能收集碎片，不列入推測。</small>')}
-function answer(n,k){a[n]=k;if(n<9)return ask(n+1);decide();show(pieces(10)+'<h2>十片文字碎片集齊了！</h2><div class="stage hero">'+[...'年度密碼'].map((s,i)=>kid(i,s)).join('')+'</div><button class="go" onclick="result()">'+(pick?'揭曉我的代表字':'自己挑一個字')+'　✦</button><br><button onclick="ask(9)">← 上一題</button>')}
-function decide(){let scores=profiles.map(()=>0)
-a.forEach((k,i)=>{if(k<0)return;keys[i][k].split(' ').forEach((v,j)=>scores[v]+=(j?1:2)+2**i/2048)})
-pools.forEach((pool,i)=>{if(scores[i]&&pool.some(([,u,v])=>a[u>>2]===u%4&&a[v>>2]===v%4))scores[i]+=2.5})
-ranking=scores.map((s,i)=>i).filter(i=>scores[i]).sort((x,y)=>scores[y]-scores[x])
-profile=ranking[0]??0
-rank=ranking.slice(0,4).map(i=>match(i))
-if(rank.length)rank=[...new Set([...rank,...profiles[profile][0],...pools[profile].map(v=>v[0])])].slice(0,4)
-pick=rank[0]||''}
-function wordGroup(w){return pools.findIndex(pool=>pool.some(v=>v[0]===w))}
-function describe(w){return profiles[wordGroup(w)]}
+function reset(){a=[];seed=chapters.map(()=>1+Math.floor(Math.random()*2));done=false;pick='';nick=story=wish='';info.textContent='點選生字可看注音、詞義和分類。'}
+function home(){reset();document.body.dataset.s='0';show('<span class="chip">五關冒險　✦　十片文字碎片</span><h1 class="gameTitle">尋找我的年度密碼</h1><p>選一位冒險夥伴，陪你回顧這一年。夥伴不影響結果。</p><div class="stage hero">'+roles.map((r,i)=>kid(i,r,'buddy('+i+')',partner===i)).join('')+'</div><button class="go" onclick="ask(0)">和'+roles[partner]+'一起出發　→</button><small>每次從 30 題中走過 10 題　✦　可以略過　✦　答案只在本頁使用</small>')}
+function buddy(i){partner=tone=i;home()}
+function getQ(n){let s=n>>1,c=chapters[s],k=a[n-1];return c[n%2&&k>=0?k+3:n%2?3-seed[s]:seed[s]]}
+function follow(n){return n%2===1&&a[n-1]>=0}
+function label(n,k){return getQ(n)[k+1].slice(follow(n)?2:0)}
+function pieces(n){return '<div class="pieces" aria-label="已收集 '+n+' 片">'+[...'這一年我慢慢認識自己'].map((v,i)=>'<i class="'+(i<n?'got':'')+' '+(i===n-1?'piecePop':'')+'">'+(i<n?v:'◇')+'</i>').join('')+'</div>'}
+function ask(n){busy=done=false;info.textContent='點選生字可看注音、詞義和分類。';let s=n>>1,q=getQ(n);document.body.dataset.s=s
+show(pieces(n)+'<span class="chip">第 '+(s+1)+' 關　'+chapters[s][0]+'</span><p class="mini">第 '+(n+1)+' 題 / 10</p><h2>'+q[0].slice(follow(n)?2:0)+'</h2><div class="tip">'+(follow(n)?roles[partner]+'記得你選了「'+label(n-1,a[n-1])+'」':'選最接近你的想法，沒有標準答案。')+'</div><div class="stage">'+[0,1,2,3].map(i=>kid((i+s)%4,label(n,i),'answer('+n+','+i+',this)',a[n]===i)).join('')+'</div><button onclick="'+(n?'ask('+(n-1)+')':'home()')+'">← '+(n?'上一題':'回首頁')+'</button><button onclick="answer('+n+',-1,this)">略過這題 →</button><small>略過也能收集碎片，不列入推測。</small>')}
+function answer(n,k,el){if(busy)return;busy=true;game.querySelectorAll('button').forEach(b=>b.disabled=true);el.classList.add('active')
+if(n%2===0&&a[n]!==k)a[n+1]=undefined;a[n]=k
+setTimeout(()=>{if(n<9)return ask(n+1);busy=false;decide();show(pieces(10)+'<h2>十片文字碎片集齊了！</h2><div class="stage hero">'+[...'年度密碼'].map((s,i)=>kid(i,s)).join('')+'</div><button class="go" onclick="reveal(this)">'+(pick?'揭曉我的代表字':'自己挑一個字')+' ✦</button><br><button onclick="ask(9)">← 上一題</button>')},reduced?0:340)}
+function reveal(btn){if(!pick||reduced)return result();game.querySelectorAll('button').forEach(b=>b.disabled=true);let signs=game.querySelectorAll('.sign'),i=0;btn.textContent='準備揭曉…';let clock=setInterval(()=>{if(i===4){clearInterval(clock);result();return}signs[i].textContent=['3','2','1',pick][i];signs[i].parentElement.classList.add('active');i++},270)}
+let evidence=[]
+function decide(){score=traits.map(()=>0);evidence=[]
+a.forEach((k,n)=>{if(k<0)return;let code=follow(n)?getQ(n)[k+1]:chapters[n>>1][k+3][0],u=+code[0],v=+code[1];score[u]+=2;score[v]++;evidence.push({n,u,v,text:label(n,k)})})
+let sorted=score.map((v,i)=>i).sort((i,j)=>score[j]-score[i]||evidence.findLastIndex(e=>e.u===j)-evidence.findLastIndex(e=>e.u===i))
+let [x,y]=sorted
+if(score[x]>=score[y]*2.5)y=x
+let ids=[6*x+y,6*x+x,...sorted.slice(1).map(v=>6*v+x),...sorted.map(v=>6*x+v)]
+rank=[...new Set(ids.map(i=>meanings[i][0]))].slice(0,4)
+pick=evidence.length?rank[0]:''
+if(!pick)rank=[]
+primary=6*x+y}
+let primary=0
+function detail(w){let {t,d,z}=by[w];let v=w===rank[0]?meanings[primary]:meanings.find(r=>r[0]===w)
+return v||[w,z,t+'／'+d,'我選的年度印記','自由選字','這個字的故事，由你自己決定。']}
+function radar(){let max=Math.max(1,...score),point=(i,r)=>[180+Math.sin(i*Math.PI/3)*r,149-Math.cos(i*Math.PI/3)*r],poly=r=>traits.map((_,i)=>point(i,r).join(',')).join(' ')
+return '<svg class="radar" viewBox="0 0 360 300" role="img" aria-label="回答線索 '+traits.map((s,i)=>s+score[i]).join('，')+'">'+[25,50,75,100].map(r=>'<polygon points="'+poly(r)+'" fill="none" stroke="#94bbb8"/>').join('')+traits.map((s,i)=>'<path d="M180 149L'+point(i,100).join(' ')+'" stroke="#94bbb8"/>').join('')+'<polygon points="'+score.map((x,i)=>point(i,100*x/max).join(',')).join(' ')+'" stroke="#206a66" stroke-width="3" fill="#45bc9e70"/>'+traits.map((s,i)=>{let [x,y]=point(i,139),[u,v]=point(i,100*score[i]/max);return '<circle cx="'+u+'" cy="'+v+'" r="4" fill="#206a66"/><text x="'+x+'" y="'+(y+5)+'" font-size="15" text-anchor="middle" fill="#213953">'+s+'</text>'}).join('')+'</svg>'}
+function reading(){if(!evidence.length)return ''
+let x=Math.floor(primary/6),y=primary%6
+let outer=evidence.find(e=>[2,3,4,5].includes(e.n))||evidence[0],inside=evidence.find(e=>[6,7].includes(e.n))||evidence.find(e=>e!==outer),last=evidence.findLast(e=>e.n>=8)
+if(inside===outer)inside=evidence.find(e=>e!==outer);return '<div class="box"><b>從 '+evidence.length+' 個回答看今年的你</b><h3>別人可能看見的你</h3><p>你選了「'+outer.text+'」。'+mood[outer.u]+'</p>'+(inside?'<h3>心裡的你</h3><p>「'+inside.text+'」讓我們想到，'+inner[inside.u]+'</p>':'')+'<h3>下一步可以試試</h3><p>'+grow[last?.u??x]+'</p><h3>為什麼推薦「'+rank[0]+'」？</h3><p>這次比較常出現的線索是'+traits[x]+(x===y?'':'和'+traits[y])+'。'+meaningLink(rank[0])+'</p></div><details><summary>看我的六項特質雷達圖</summary>'+radar()+'<small>每題的主要線索計兩點，次要線索計一點。圖形以這次出現最多的線索為基準。越往外代表回答提到得越多，沒有高低好壞。略過不計分。'+(evidence.length<4?'目前線索較少，結果僅供參考。':'')+'</small></details>'}
+function meaningLink(w){return links[w]||'從「'+detail(w)[2].split('／')[0]+'」這個詞，可以聯想到「'+detail(w)[3]+'」。'}
+const links={芽:'就像嫩芽，成長有時是跨出第一步，有時是等自己準備好。',藤:'藤蔓會繞過阻礙，像一次次換方法的你。',肩:'兩個人肩並肩走，就能一起面對眼前的路。',熬:'熬湯要花時間，走過難關也需要時間。累了可以休息或找人幫忙。',緒:'先找到線頭，才容易解開心裡的一團線。',瞬:'你想留下的那一瞬間，就是今年特別的記號。',握:'從不會到慢慢掌握，中間藏著看不見的練習。',頁:'回顧一頁故事，也是在想下一頁怎麼寫。',宇:'像望向星空一樣，好奇心讓你想知道更遠的事。'}
 function choose(w){if(!done)return;pick=w;bank.close();result()}
-function inspect(w){let [,t,d,l]=by[w];info.innerHTML='<b>'+w+' ・ '+t+'</b><br>'+d+(done?'<br><button onclick="choose(this.dataset.w)" data-w="'+w+'">選為我的代表字</button>':'')}
-function bridge(w){
-const notes={痘:'青春痘讓人想到成長中的小困擾。碰到同學不自在時，替對方留點空間也是體貼。',瘦:'從「清瘦」想到關心身邊的人。與其評論外表，可以問一句「最近過得好嗎？」',擤:'想像有人需要擤鼻涕，你默默遞上一張面紙。小動作也能讓人安心。',咳:'聽見朋友咳嗽，你可能會留意他需不需要幫忙。',腫:'想像同學跌倒後膝蓋紅腫，有人願意陪他走到健康中心。',熬:'熬湯需要時間，走過一段難熬的日子也一樣。',餓:'想到對學習的渴望。',肩:'兩個人肩並肩走，就能一起面對眼前的路。',搔:'搔搔頭，讓自己多想一下，也許就有新點子。',芽:'種子先長根，再發芽，像那些還看不見的進步。',緒:'把線團裡的線頭找出來，就能一點點理清問題。',頁:'一頁寫完，下一頁還能寫上新的選擇。',鎮:'心裡安定下來，就更容易找到自己的步調。',傾:'願意把注意力放在對方身上，就是傾聽的開始。',拮:'從「拮据」想到資源有限時，仍試著找到出路的那份力氣。',据:'想到手邊資源有限時，如何想辦法繼續前進。',憊:'承認自己累了，才知道什麼時候需要休息。',隕:'看見一顆隕石，你會不會好奇它曾走過多遠的路？'}
-if(notes[w])return notes[w]
-for(let row of groups){let i=row[4].split(' ').findIndex(x=>x.includes(w));if(i>=0)return '從「'+by[w][1]+'」想到這個畫面，'+row[5].split('|')[i]+'。'}
-return ''
-}
-
-function result(){done=true;info.textContent='點選生字看詞義，也可以換成自己的代表字。'
-if(!pick){show('<h2>今年的字，由你決定</h2><p>你略過了所有題目，沒有足夠的線索可以推測。</p><button class="go" onclick="bank.showModal()">從全冊挑字</button><button onclick="ask(0)">重新答題</button>');return}
-let [w,t,d,l]=by[pick],p=describe(w),auto=w===rank[0],ev=a.flatMap((k,i)=>k>=0&&keys[i][k].split(' ').includes(String(profile))?[qs[i][k+1]]:[]).slice(-2)
-let [,u,v]=pools[wordGroup(w)].find(r=>r[0]===w)
-if(auto&&a[u>>2]===u%4&&a[v>>2]===v%4)ev=[u,v].map(c=>qs[c>>2][c%4+1])
-show('<div class="panel"><span class="chip">'+(auto?'你的年度代表字':'我選的年度代表字')+'</span><div class="hero" style="margin-top:15px">'+kid(wordGroup(w)%4,w)+'</div><h2>'+p[1]+'</h2><b>第 '+l+' 課〈'+names[l-1]+'〉</b><p>詞義　「'+t+'」'+d+'</p><div class="box"><b>聯想到的特質與近義詞</b><h2>'+p[2]+'</h2>'+(auto?'<p>你選了「'+ev.join('」和「')+'」。</p>':'<p>你為自己選了「'+w+'」。</p>')+'<p>'+bridge(w)+'</p><p>'+p[3]+'</p></div><b>送給你的一句話</b><p>'+p[4]+'</p>'+(rank.length?'<b>還有哪些字像你？</b>'+rank.filter(s=>s!==w).map(s=>'<button class="option" onclick="choose(this.dataset.w)" data-w="'+s+'">'+s+' ・ '+by[s][1]+'　｜　'+describe(s)[2].split('、')[0]+'</button>').join(''):'')+'<button class="mini" onclick="bank.showModal()">從全冊挑字</button><textarea maxlength="64" rows="3" placeholder="我用「'+w+'」代表今年，因為……（選填，最多 64 字）" oninput="story=this.value"></textarea><small>紀念卡會印上你寫的故事，不會列出答題內容。</small><button class="go" onclick="save()">下載紀念卡</button><br><button onclick="ask(9)">修改答案</button><button onclick="home()">再玩一次</button></div>');game.querySelector('textarea').value=story}
-
-
-
-
-bank.innerHTML='<header>全冊候選字 ・ '+all.length+' 字<button onclick="bank.close()">關閉</button></header><div id="info">展開課名，點選生字看詞義。完成後可以自由換字。</div>'+rows.map((r,i)=>'<details><summary>第 '+(i+1)+' 課　'+names[i]+'（'+r.length+'）</summary>'+r.map(([w])=>'<button onclick="inspect(this.textContent);bank.scrollTop=0">'+w+'</button>').join('')+'</details>').join('')+'<small>每個回答對應兩個主題，主要線索加兩分，次要線索加一分，符合一組指定的兩題線索再加 2.5 分，同分優先參考較後面的選擇。略過不計分。字詞聯想只供回顧，不是性格診斷。<br>字表參考 <a href="https://www.ohyayeh.com/download/" target="_blank" rel="noopener">葉曄習字網</a> 及 <a href="https://course.cyc.edu.tw/upfile/course114/sub1/15937907148891253.pdf" target="_blank" rel="noopener">國語課程計畫</a>，第十二課依課程計畫。</small>'
-async function save(){let c=document.createElement('canvas');c.width=1080;c.height=1350;let g=c.getContext('2d'),[w,t,d,l]=by[pick],p=describe(pick);g.fillStyle=colors[wordGroup(w)%4];g.fillRect(0,0,1080,1350);g.fillStyle='#fffdf4';g.fillRect(46,46,988,1258);g.fillStyle='#213953';g.textAlign='center'
-function line(s,y,z){g.font='bold '+z+'px Microsoft JhengHei,sans-serif';g.fillText(s,540,y,860)}
-const art=game.querySelector('.hero svg').cloneNode(true),note=story.trim()
+function inspect(w){let [,z,word]=detail(w);info.innerHTML='<b>'+w+'　'+z+'　·　'+tier(w)+'</b><br>'+word+(done?'<br><button onclick="choose(this.dataset.w)" data-w="'+w+'">選為我的代表字</button>':'')}
+function palette(){return themes.map((s,i)=>'<button style="--c:'+colors[i]+'" aria-pressed="'+(tone===i)+'" onclick="setTone('+i+')">'+s+'</button>').join('')}
+function setTone(i){tone=i;$('palette').innerHTML=palette();$('card').style.borderColor=colors[i];$('card').querySelector('.sign').style.background=colors[i]}
+function result(){done=true;info.textContent='點選生字看詞義，也可以自由換字。'
+if(!pick){show('<h2>今年的字，由你決定</h2><p>你略過了所有題目，我們沒有推測你的特質。</p><button class="go" onclick="bank.showModal()">從全冊挑字</button><button onclick="ask(0)">重新答題</button>');return}
+let [w,z,word,title,sim,msg]=detail(pick),l=by[w].l
+show('<div class="panel result" id="card"><span class="chip">'+(w===rank[0]?'推薦給你的年度代表字':'我選的年度代表字')+'</span><div class="hero" style="margin-top:18px">'+kid(partner,w)+'</div><b>'+z+'</b><h2>'+title+'</h2><div class="tag">第 '+l+' 課　'+names[l-1]+'</div><p>'+word+'</p><div class="stamp">'+sim+'</div><p>'+msg+'</p>'+reading()+(rank.length?'<h3>其他候選字</h3>'+rank.filter(s=>s!==w).map(s=>'<button class="option" onclick="choose(this.dataset.w)" data-w="'+s+'">'+s+' ・ '+detail(s)[3]+'</button>').join(''):'')+'<button class="mini" onclick="bank.showModal()">從全冊挑字</button><hr><h3>我的年度收藏卡</h3><div class="choicebar" id="palette"></div><label>暱稱（選填）<input id="nick" maxlength="12" placeholder="留空就不顯示" oninput="nick=this.value"></label><label>我的故事（選填）<textarea id="story" maxlength="64" rows="2" placeholder="最多 64 字" oninput="story=this.value"></textarea></label><label>給明年的自己（選填）<input id="wish" maxlength="22" placeholder="最多 22 字" oninput="wish=this.value"></label><small>填寫的內容會印在卡片上，只在這台裝置處理。分享前請先確認內容。</small><button class="go" onclick="save(this)">下載紀念卡</button><p id="status"></p><button onclick="ask(9)">修改答案</button><button onclick="home()">再玩一次</button></div>')
+$('story').value=story;$('nick').value=nick;$('wish').value=wish;setTone(tone)}
+bank.innerHTML='<header>全冊候選字 ・ 216 字<button onclick="bank.close()">關閉</button></header><div id="info"></div>'+rows.map((r,i)=>'<details><summary>第 '+(i+1)+' 課　'+names[i]+'（'+r.length+'）</summary>'+r.map(([w])=>'<button onclick="inspect(this.dataset.w);bank.scrollTop=0" data-w="'+w+'">'+w+'</button>').join('')+'</details>').join('')+'<small>遊戲從核心代表字和象徵意象字中推薦。其餘生字供延伸聯想，可自行選為代表字。結果只供回顧，沒有標準答案。<br>字表參考 <a href="https://www.ohyayeh.com/download/" target="_blank" rel="noopener">葉曄習字網</a> 及 <a href="https://course.cyc.edu.tw/upfile/course114/sub1/15937907148891253.pdf" target="_blank" rel="noopener">國語課程計畫</a>。</small>'
+async function save(btn){btn.disabled=true
+try{
+const c=document.createElement('canvas');c.width=1080;c.height=1500
+const g=c.getContext('2d'),[w,z,word,title,sim,msg]=detail(pick),l=by[w].l,year=new Date().getFullYear(),serial=Object.keys(by).indexOf(w)+1,ink='#213953',color=colors[tone]
+const art=game.querySelector('.hero svg').cloneNode(true),img=new Image()
 art.setAttribute('width','900');art.setAttribute('height','725')
-const img=new Image()
 img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(art))
 await img.decode()
-const ink='#213953',tone=colors[wordGroup(w)%4]
-function box(x,y,b,h,r,color){g.fillStyle=color;g.beginPath();g.roundRect(x,y,b,h,r);g.fill();g.fillStyle=ink}
-line('✦　我的年度代表字　✦',135,46)
-box(356,177,368,235,34,ink);box(363,184,354,212,28,tone)
-g.textBaseline='middle';line(w,298,190);g.textBaseline='alphabetic'
-g.drawImage(img,386,396,308,248)
-for(const x of [248,832]){g.fillStyle=tone;g.font='bold 78px sans-serif';g.fillText('✦',x,325);g.fillText('✧',x+(x<540?48:-48),515)}
-g.fillStyle=ink
-line(p[1],706,51);line(t+' ・ '+d,776,36);line(p[2],844,39)
-box(113,878,854,4,2,tone)
-function wrap(s,y,n){let b=Array.from(s);let size=Math.ceil(b.length/Math.ceil(b.length/n));for(let i=0;i<b.length;i+=size)line(b.slice(i,i+size).join(''),y+i/size*50,39)}
-wrap(p[4],939,20);wrap(note.replace(/\s+/g,' ')||'這一年，我慢慢認識自己。',1050,18);line('第 '+l+' 課　'+names[l-1],1260,30);let link=document.createElement('a');link.download='我的年度代表字-'+w+'.png';link.href=c.toDataURL();link.click()}
+function box(x,y,b,h,r,fill){g.fillStyle=fill;g.beginPath();g.roundRect(x,y,b,h,r);g.fill()}
+function line(s,y,size,x=540,max=870,col=ink){g.font='bold '+size+'px Microsoft JhengHei,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle=col;g.fillText(s,x,y,max)}
+box(0,0,1080,1500,0,color);box(36,36,1008,1428,36,'#fffdf4')
+line(year+'  ✦  年度限定收藏卡',108,41)
+line('No. '+String(serial).padStart(3,'0'),109,26,915,140)
+box(350,169,380,255,35,ink);box(358,177,364,230,28,color);line(w,300,207)
+g.drawImage(img,385,401,310,250);line(z,300,42,855,200);line('✦',288,90,216,110,color);line('✧',494,72,792,120,color)
+line((nick.trim()?nick.trim()+' ・ ':'')+title,707,52)
+line(word,784,37);line(sim,852,36)
+box(110,903,860,5,2,color)
+function wrap(s,y,n,size){let b=Array.from(s.replace(/\s+/g,' '));if(!b.length)return;let k=Math.ceil(b.length/Math.ceil(b.length/n));for(let i=0;i<b.length;i+=k)line(b.slice(i,i+k).join(''),y+i/k*49,size)}
+wrap(msg,963,21,39);wrap(story.trim()||'這一年，我慢慢認識自己。',1093,18,40)
+box(124,1290,832,75,26,color);line(wish.trim()?'給明年的我　'+wish.trim():'✦　和'+roles[partner]+'一起，走過這一年　✦',1327,33,540,785)
+line('南一國語六上　・　第 '+l+' 課　'+names[l-1],1418,27)
+let link=document.createElement('a');link.download='我的年度代表字-'+w+'.png';link.href=c.toDataURL();link.click()
+}catch(e){$('status').textContent='這次沒有產生卡片，請重新下載。';console.error(e)}finally{btn.disabled=false}}
 home()
-
-
 </script></html>
