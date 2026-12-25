@@ -12,9 +12,11 @@ main{width:min(980px,94%);margin:auto;padding:25px 0}header,footer{display:flex;
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 button:hover{transform:none;filter:brightness(.97)}button:active{transform:none}.kid:hover .sign{box-shadow:0 6px var(--c),0 10px #213953}button.kid:hover svg{animation-play-state:paused}.pieces i{line-height:1.6}
 #bank header{position:static}.phonetic{display:inline-flex;align-items:center;justify-content:center;gap:.08em;vertical-align:middle;font-family:"Microsoft JhengHei",sans-serif;line-height:1.1}.sound{display:inline-flex;position:relative;flex-direction:column;align-items:center;justify-content:center;font-size:.31em;line-height:1.04;padding-right:.68em;text-shadow:none;font-weight:600}.sound i{font-style:normal;position:absolute;left:1.01em;top:50%;transform:translateY(-50%);font-size:.87em}.sound i.light{top:-.25em;left:.1em}#info .phonetic{font-size:46px;margin:4px 10px}.result .hero .sign{padding:13px 5px}
+
+.credit{font-size:14px;margin:28px auto 10px;color:#36526a;letter-spacing:.06em}#about{margin:auto;width:min(92%,510px)}#about::backdrop{background:#13283cab}.aboutBtn{background:transparent;border-color:transparent;box-shadow:none}.aboutBtn:hover{text-decoration:underline}
 </style>
-<main><header style="justify-content:flex-end"><button onclick="bank.showModal()">候選字庫</button></header><div id="game" aria-live="polite"></div></main>
-<dialog id="bank" class="panel"></dialog>
+<main><header style="justify-content:flex-end"><button class="aboutBtn" onclick="document.getElementById(&quot;about&quot;).showModal()">ⓘ 關於本遊戲</button><button onclick="bank.showModal()">候選字庫</button></header><div id="game" aria-live="polite"></div></main>
+<dialog id="about" class="panel"><h2>關於本遊戲</h2><h3>尋找我的年度密碼</h3><p>從生活中的選擇出發，用一個字說說這一年你看見的自己。</p><div class="box"><b>設計與製作</b><p>肥橘</p><b>教材參考</b><p>生字選自南一版國小國語六年級上學期課本。</p></div><small>本遊戲為自主設計的教學活動，非出版社官方作品。結果僅供學習與自我探索。</small><button onclick="document.getElementById(&quot;about&quot;).close()">回到遊戲</button></dialog><dialog id="bank" class="panel"></dialog>
 <script>
 const colors=['#ffad95','#ffdb60','#a8c1ff','#bde28b']
 function kid(i,s,action='',selected=false){
@@ -38,7 +40,7 @@ let a,seed,partner=0,tone=0,pick,rank,score,done,nick='',story='',wish='',busy=f
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 function show(html){game.innerHTML='<section>'+html+'</section>';window.scrollTo(0,0)}
 function reset(){a=[];seed=chapters.map(()=>[1,2,7,8][Math.floor(Math.random()*4)]);done=false;pick='';nick=story=wish='';info.textContent='點選生字可看注音、詞義和分類。'}
-function home(){reset();document.body.dataset.s='0';show('<span class="chip">五關冒險　✦　十片文字碎片</span><h1 class="gameTitle">尋找我的年度密碼</h1><p>選一位冒險夥伴，陪你回顧這一年。夥伴不影響結果。</p><div class="stage hero">'+roles.map((r,i)=>kid(i,r,'buddy('+i+')',partner===i)).join('')+'</div><button class="go" onclick="ask(0)">和'+roles[partner]+'一起出發　→</button>')}
+function home(){reset();document.body.dataset.s='0';show('<span class="chip">五關冒險　✦　十片文字碎片</span><h1 class="gameTitle">尋找我的年度密碼</h1><p>選一位冒險夥伴，陪你回顧這一年。夥伴不影響結果。</p><div class="stage hero">'+roles.map((r,i)=>kid(i,r,'buddy('+i+')',partner===i)).join('')+'</div><button class="go" onclick="ask(0)">和'+roles[partner]+'一起出發　→</button><div class="credit">© '+new Date().getFullYear()+'　肥橘 設計製作</div>')}
 function buddy(i){partner=tone=i;home()}
 function branch(s,k){return chapters[s][(seed[s]>6?9:3)+k]}
 function getQ(n){let s=n>>1,c=chapters[s],k=a[n-1];return n%2?branch(s,k):c[seed[s]]}
@@ -117,7 +119,7 @@ box(110,903,860,5,2,color)
 function wrap(s,y,n,size){let b=Array.from(s.replace(/\s+/g,' '));if(!b.length)return;let k=Math.ceil(b.length/Math.ceil(b.length/n));for(let i=0;i<b.length;i+=k)line(b.slice(i,i+k).join(''),y+i/k*49,size)}
 wrap(msg,963,21,39);wrap(story.trim()||'這一年，我慢慢認識自己。',1093,18,40)
 box(124,1290,832,75,26,color);line(wish.trim()?'給明年的我　'+wish.trim():'✦　和'+roles[partner]+'一起，走過這一年　✦',1327,33,540,785)
-line('✦　✦　✦',1416,26,540,240,color)
+g.save();g.globalAlpha=.69;line('尋找我的年度密碼　・　肥橘 製作',1416,27,540,680,ink);g.restore()
 let link=document.createElement('a');link.download='我的年度代表字-'+w+'.png';link.href=c.toDataURL();link.click()
 }catch(e){$('status').textContent='這次沒有產生卡片，請重新下載。';console.error(e)}finally{btn.disabled=false}}
 home()
