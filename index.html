@@ -91,7 +91,7 @@ return '<span class="phonetic" aria-label="'+w+' '+z+'">'+w+'<span class="sound"
 }
 function inspect(w){let [,z,word]=detail(w);info.innerHTML='<b>'+rubyWord(w,z)+'　'+tier(w)+'</b><br>'+word+(done?'<br><button onclick="choose(this.dataset.w)" data-w="'+w+'">選為我的代表字</button>':'')}
 function palette(){return themes.map((s,i)=>'<button style="--c:'+colors[i]+'" aria-pressed="'+(tone===i)+'" onclick="setTone('+i+')">'+s+'</button>').join('')}
-function setTone(i){tone=i;$('palette').innerHTML=palette();$('card').style.borderColor=colors[i];$('card').querySelector('.sign').style.background=colors[i]}
+function setTone(i){clearPreview();tone=i;$('palette').innerHTML=palette();$('card').style.borderColor=colors[i];$('card').querySelector('.sign').style.background=colors[i]}
 function result(){
 try{renderResult()}catch(err){
 console.error(err)
@@ -101,17 +101,75 @@ show('<div class="panel"><h2>你的年度代表字</h2><h1>'+rubyWord(pick,item.
 function renderResult(){done=true;info.textContent='點選生字看詞義，也可以自由換字。'
 
 let [w,z,word,title,sim,msg]=detail(pick)
-show('<div class="panel result" id="card"><span class="chip">'+(w===rank[0]?'推薦給你的年度代表字':'我選的年度代表字')+'</span><div class="hero" style="margin-top:18px">'+kid(partner,rubyWord(w,z))+'</div><h2>'+title+'</h2><p>'+word+'</p><div class="stamp">'+sim+'</div><p>'+msg+'</p>'+reading()+(rank.length?'<h3>其他候選字</h3>'+rank.filter(s=>s!==w).map(s=>'<button class="option" onclick="choose(this.dataset.w)" data-w="'+s+'">'+s+' ・ '+detail(s)[3]+'</button>').join(''):'')+'<button class="mini" onclick="bank.showModal()">從字庫挑字</button><hr><h3>我的年度收藏卡</h3><div class="choicebar" id="palette"></div><label>暱稱（選填）<input id="nick" maxlength="12" placeholder="留空就不顯示" oninput="nick=this.value"></label><label>我的故事（選填）<textarea id="story" maxlength="64" rows="2" placeholder="最多 64 字" oninput="story=this.value"></textarea></label><label>給明年的自己（選填）<input id="wish" maxlength="22" placeholder="最多 22 字" oninput="wish=this.value"></label><small>填寫的內容會印在卡片上，只在這台裝置處理。分享前請先確認內容。</small><button class="go" onclick="save(this)">下載紀念卡</button><p id="status"></p><button onclick="ask(9)">修改答案</button><button onclick="home()">再玩一次</button></div>')
+show('<div class="panel result" id="card"><span class="chip">'+(w===rank[0]?'推薦給你的年度代表字':'我選的年度代表字')+'</span><div class="hero" style="margin-top:18px">'+kid(partner,rubyWord(w,z))+'</div><h2>'+title+'</h2><p>'+word+'</p><div class="stamp">'+sim+'</div><p>'+msg+'</p>'+reading()+(rank.length?'<h3>其他候選字</h3>'+rank.filter(s=>s!==w).map(s=>'<button class="option" onclick="choose(this.dataset.w)" data-w="'+s+'">'+s+' ・ '+detail(s)[3]+'</button>').join(''):'')+'<button class="mini" onclick="bank.showModal()">從字庫挑字</button><hr><h3>我的年度收藏卡</h3><div class="choicebar" id="palette"></div><label>暱稱（選填）<input id="nick" maxlength="12" placeholder="留空就不顯示" oninput="clearPreview();nick=this.value"></label><label>我的故事（選填）<textarea id="story" maxlength="64" rows="2" placeholder="最多 64 字" oninput="clearPreview();story=this.value"></textarea></label><label>給明年的自己（選填）<input id="wish" maxlength="22" placeholder="最多 22 字" oninput="clearPreview();wish=this.value"></label><small>填寫的內容會印在卡片上，只在這台裝置處理。分享前請先確認內容。</small><button class="go" onclick="save(this)">'+(appleMobile?'下載紀念卡（先預覽）':'下載紀念卡')+'</button><p id="status" role="status" style="scroll-margin-top:14px"></p><div id="preview"></div><button onclick="ask(9)">修改答案</button><button onclick="home()">再玩一次</button></div>')
 $('story').value=story;$('nick').value=nick;$('wish').value=wish;setTone(tone)}
 bank.innerHTML='<header>候選字庫 ・ 216 字<button onclick="bank.close()">關閉</button></header><div id="info"></div>'+rows.map((r,i)=>'<details><summary>'+r.slice(0,3).map(v=>v[0]).join('、')+' … '+r[r.length-1][0]+'（'+r.length+'）</summary>'+r.map(([w])=>'<button onclick="inspect(this.dataset.w);bank.scrollTop=0" data-w="'+w+'">'+w+'</button>').join('')+'</details>').join('')+'<small>遊戲從核心代表字和象徵意象字中推薦。其餘生字供延伸聯想，可自行選為代表字。結果只供回顧，沒有標準答案。</small>'
-async function save(btn){btn.disabled=true
+const appleMobile=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+function clearPreview(){
+ const preview=$('preview'),status=$('status')
+ if(preview)preview.innerHTML=''
+ if(status)status.textContent=''
+}
+function paintPartner(g){
+ const svg=game.querySelector('.hero svg')
+ g.save();g.translate(385,401);g.scale(310/180,250/145)
+ function render(el){
+  g.save()
+  const attr=k=>el.getAttribute(k),num=k=>Number(attr(k))
+  for(const [a,p] of [['fill','fillStyle'],['stroke','strokeStyle'],['stroke-linejoin','lineJoin'],['stroke-linecap','lineCap']]){
+   if(attr(a))g[p]=attr(a)==='none'?'transparent':attr(a)
+  }
+  if(attr('stroke-width'))g.lineWidth=num('stroke-width')
+  let path=new Path2D()
+  switch(el.localName){
+   case 'g':case 'svg':Array.from(el.children).forEach(render);break
+   case 'ellipse':path.ellipse(num('cx'),num('cy'),num('rx'),num('ry'),0,0,Math.PI*2);break
+   case 'circle':path.arc(num('cx'),num('cy'),num('r'),0,Math.PI*2);break
+   case 'rect':path.moveTo(80,16);path.arcTo(133,16,133,85,33);path.arcTo(133,85,47,85,33);path.arcTo(47,85,47,16,33);path.arcTo(47,16,133,16,33);path.closePath();break
+   case 'path':path=new Path2D(attr('d'));break
+   case 'text':g.font='18px sans-serif';g.textBaseline='alphabetic';g.textAlign='center';g.fillText('★',90,106);break
+  }
+  g.fill(path);g.stroke(path);g.restore()
+ }
+ g.fillStyle='#000';g.strokeStyle='transparent';render(svg);g.restore()
+}
+function presentCard(c,w){
+ const src=c.toDataURL('image/png'),filename='我的年度代表字-'+w+'.png'
+ if(!src.startsWith('data:image/png'))throw Error('PNG output unavailable')
+ const preview=$('preview'),status=$('status')
+ const image=new Image()
+ image.alt='我的年度代表字「'+w+'」紀念卡'
+ image.width=1080;image.height=1500;image.src=src
+ image.style.cssText='display:block;width:100%;height:auto;max-width:440px;margin:12px auto;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto'
+ const link=document.createElement('a')
+ link.href=src;link.download=filename;link.textContent='下載 PNG 圖片'
+ preview.appendChild(image)
+ const hint=appleMobile?'長按下方圖片，選擇「儲存到照片」或「儲存影像」。':'紀念卡已產生。若未自動下載，可點圖片下方的下載連結。'
+ status.textContent=hint
+ try{
+  if(navigator.share&&navigator.canShare&&window.File){
+   const bytes=Uint8Array.from(atob(src.split(',')[1]),x=>x.charCodeAt(0))
+   const file=new File([bytes],filename,{type:'image/png'})
+   if(navigator.canShare({files:[file]})){
+    const share=document.createElement('button')
+    share.textContent=appleMobile?'分享／儲存影像':'分享紀念卡'
+    share.onclick=async()=>{
+     try{await navigator.share({files:[file]})}
+     catch(e){if(e.name!=='AbortError')status.textContent=hint}
+    }
+    preview.insertBefore(share,image)
+   }
+  }
+ }catch(e){console.warn('File sharing unavailable')}
+ preview.appendChild(link)
+ if(appleMobile)status.scrollIntoView({block:'start'})
+ else link.click()
+}
+
+function save(btn){btn.disabled=true;clearPreview();$('status').textContent='正在製作紀念卡…'
 try{
 const c=document.createElement('canvas');c.width=1080;c.height=1500
 const g=c.getContext('2d'),[w,z,word,title,sim,msg]=detail(pick),year=new Date().getFullYear(),serial=Object.keys(by).indexOf(w)+1,ink='#213953',color=colors[tone]
-const art=game.querySelector('.hero svg').cloneNode(true),img=new Image()
-art.setAttribute('width','900');art.setAttribute('height','725')
-img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(art))
-if(img.decode)await img.decode();else if(!img.complete)await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject})
 function box(x,y,b,h,r,fill){g.fillStyle=fill;g.beginPath();if(g.roundRect)g.roundRect(x,y,b,h,r);else g.rect(x,y,b,h);g.fill()}
 function line(s,y,size,x=540,max=870,col=ink){g.font='bold '+size+'px Microsoft JhengHei,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle=col;g.fillText(s,x,y,max)}
 box(0,0,1080,1500,0,color);box(36,36,1008,1428,36,'#fffdf4')
@@ -154,7 +212,7 @@ for(let y=1118;y<1260;y+=49)box(125,y,830,2,1,'#e8dfc8')
 for(let x of [153,927])at(x,1045,x===153?-.28:.28,()=>box(-52,-13,104,26,1,color+'c9'))
 
 box(350,169,380,255,35,ink);box(358,177,364,230,28,color);line(w,299,197,493,206)
-g.drawImage(img,385,401,310,250);const [phon,tmark]=phonemes(z)
+paintPartner(g);const [phon,tmark]=phonemes(z)
 phon.forEach((c,j)=>line(c,296+(j-(phon.length-1)/2)*60,56,633,58))
 if(tmark)line(tmark,tmark==='˙'?296-phon.length*30:296,46,tmark==='˙'?633:681,43)
 line((nick.trim()?nick.trim()+' ・ ':'')+title,707,52)
@@ -167,12 +225,13 @@ const brand='肥橘出品',slogan='慢慢長大，做自己的光。'
 line(brand,1403,29,334,135,ink)
 spark(423,1403,10,'#de8751')
 line(slogan,1403,28,609,346,ink)
-if(!seal.complete&&seal.decode)await seal.decode()
+
 if(seal.naturalWidth){g.save();g.globalAlpha=.78;g.translate(976,1399);g.rotate(-.15);g.drawImage(seal,-56,-56,112,112);g.restore()}
 
-let link=document.createElement('a');link.download='我的年度代表字-'+w+'.png';link.href=c.toDataURL();link.click()
+presentCard(c,w);c.width=c.height=1
 }catch(e){$('status').textContent='這次沒有產生卡片，請重新下載。';console.error(e)}finally{btn.disabled=false}}
 home()
 
 const catAbout=catLogo.cloneNode();catAbout.width=106;catAbout.alt='MrFatCat';$('about').prepend(catAbout)
+
 </script></html>
